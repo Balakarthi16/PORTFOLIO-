@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALA | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CANVAS PARTICLES -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="follower"></div>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="pre-letters">
+        <span>B</span><span>K</span>
+      </div>
+      <div class="pre-bar"><div class="pre-bar-fill" id="preBarFill"></div></div>
+      <p class="pre-text" id="preText">Loading...</p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">BK<span class="dot">.</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" data-text="Home">Home</a></li>
+      <li><a href="#about" data-text="About">About</a></li>
+      <li><a href="#education" data-text="Education">Education</a></li>
+      <li><a href="#skills" data-text="Skills">Skills</a></li>
+      <li><a href="#experience" data-text="Experience">Experience</a></li>
+      <li><a href="#projects" data-text="Projects">Projects</a></li>
+      <li><a href="#certifications" data-text="Certifications">Certifications</a></li>
+      <li><a href="#contact" data-text="Contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-text">DEVELOPER</div>
+
+    <!-- HERO PHOTO -->
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring">
+        <img src="photo.jpg" alt="Bala Karthick B" class="hero-photo" />
+      </div>
+      <div class="hero-photo-glow"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag reveal-tag">
+        <span class="dot-pulse"></span> Available for Opportunities
+      </div>
+      <div class="hero-name-wrap">
+        <h1 class="hero-name split-text" id="heroName">Bala Karthick B</h1>
+      </div>
+      <div class="hero-role-wrap">
+        <div class="hero-role-line"></div>
+        <span class="hero-role" id="typewriter"></span>
+        <span class="hero-role-cursor">|</span>
+      </div>
+      <p class="hero-bio reveal-up">
+        B.Tech CS & Business Systems student at Ramco Institute of Technology.<br/>
+        Building elegant solutions that make a difference.
+      </p>
+      <div class="hero-actions reveal-up">
+        <a href="#projects" class="btn-mag btn-primary-mag" data-magnetic>
+          <span>View Work</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#contact" class="btn-mag btn-ghost-mag" data-magnetic>
+          <span>Contact Me</span>
+        </a>
+      </div>
+      <div class="hero-socials reveal-up">
+        <a href="mailto:balakarthick307@gmail.com" class="social-link" data-magnetic><i class="fas fa-envelope"></i></a>
+        <a href="https://github.com/" target="_blank" class="social-link" data-magnetic><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/" target="_blank" class="social-link" data-magnetic><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"><div class="scroll-line-inner"></div></div>
+      <span>Scroll</span>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><span class="h-num" data-count="7.2">0</span><span>CGPA</span></div>
+      <div class="h-stat-sep"></div>
+      <div class="h-stat"><span class="h-num" data-count="2">0</span><span>Projects</span></div>
+      <div class="h-stat-sep"></div>
+      <div class="h-stat"><span class="h-num" data-count="11">0</span><span>Certificates</span></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-label reveal-side">01 — About</div>
+      <div class="about-layout">
+        <div class="about-left">
+          <h2 class="section-heading split-heading">Who Am <em>I?</em></h2>
+          <div class="about-card-3d reveal-up">
+            <div class="about-card-inner">
+              <div class="about-av">
+                <img src="photo.jpg" alt="Bala Karthick B" class="about-photo" />
+              </div>
+              <div class="about-av-info">
+                <h3>Bala Karthick B</h3>
+                <p>Full Stack Developer</p>
+              </div>
+              <div class="about-badges">
+                <span><i class="fab fa-react"></i></span>
+                <span><i class="fab fa-java"></i></span>
+                <span><i class="fab fa-python"></i></span>
+                <span><i class="fas fa-database"></i></span>
+              </div>
+              <div class="about-stats-row">
+                <div class="a-stat"><strong class="count-num" data-count="7.2">0</strong><small>CGPA</small></div>
+                <div class="a-stat"><strong class="count-num" data-count="2">0</strong><small>Projects</small></div>
+                <div class="a-stat"><strong class="count-num" data-count="11">0</strong><small>Certs</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-right">
+          <p class="about-desc reveal-up">
+            I'm a motivated <strong>Computer Science & Business Systems</strong> student passionate about crafting elegant software that solves real-world problems.
+          </p>
+          <p class="about-desc reveal-up">
+            With hands-on experience as a <strong>Full Stack Developer Intern at TechVolt Software Pvt. Ltd</strong>, I've built production-ready applications using modern web technologies.
+          </p>
+          <div class="about-info-list reveal-up">
+            <div class="ai-item"><i class="fas fa-graduation-cap"></i><div><strong>Education (College)</strong><span>B.Tech CSBS — Ramco Institute of Technology, 2028 (CGPA: 7.2/10)</span></div></div>
+            <div class="ai-item school-item">
+              <i class="fas fa-school"></i>
+              <div class="school-details">
+                <strong>Schooling</strong>
+                <span>Andrew's Matric Higher Secondary School, Vickramasingapuram</span>
+                <div class="school-marks">
+                  <span>SSLC: 76%</span>
+                  <span>HSS: 68.33%</span>
+                </div>
+              </div>
+              <div class="school-thumb" onclick="openCert('school.jpg', 'Andrew\'s Matric Higher Secondary School', 'Vickramasingapuram', 'SSLC: 76% | HSS: 68.33%')" title="View School Photo">
+                <img src="school.jpg" alt="Andrew's Matric Higher Secondary School, Vickramasingapuram" />
+                <div class="school-thumb-overlay"><i class="fas fa-expand-alt"></i></div>
+              </div>
+            </div>
+            <div class="ai-item"><i class="fas fa-map-marker-alt"></i><div><strong>Location</strong><span>Tamil Nadu, India</span></div></div>
+            <div class="ai-item"><i class="fas fa-briefcase"></i><div><strong>Experience</strong><span>Full Stack Intern @ TechVolt Software</span></div></div>
+            <div class="ai-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><span>balakarthick307@gmail.com</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION TIMELINE ===== -->
+  <section class="education section" id="education">
+    <div class="container">
+      <div class="section-label reveal-side">02 — Education</div>
+      <h2 class="section-heading split-heading">Academic <em>Journey</em></h2>
+
+      <div class="edu-timeline" id="eduTimeline">
+        <div class="edu-spine">
+          <div class="edu-spine-fill" id="eduSpineFill"></div>
+        </div>
+
+        <!-- MILESTONE 1: COLLEGE -->
+        <div class="edu-item edu-left reveal-up">
+          <div class="edu-node">
+            <div class="edu-node-ring"></div>
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <div class="edu-card">
+            <div class="edu-card-glow"></div>
+            <div class="edu-top">
+              <span class="edu-year"><span class="dot-pulse"></span> Present — 2028</span>
+              <span class="edu-score">CGPA: 7.2 / 10</span>
+            </div>
+            <h3>B.Tech — Computer Science &amp; Business Systems</h3>
+            <p class="edu-inst"><i class="fas fa-university"></i> Ramco Institute of Technology</p>
+            <p class="edu-desc">Pursuing undergraduate engineering with a strong blend of full-stack software development, data structures, databases, and business systems.</p>
+            <div class="edu-tags">
+              <span>Java</span><span>Python</span><span>React.js</span><span>SQL &amp; MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MILESTONE 2: HIGHER SECONDARY (HSS) -->
+        <div class="edu-item edu-right reveal-up">
+          <div class="edu-node">
+            <div class="edu-node-ring"></div>
+            <i class="fas fa-school"></i>
+          </div>
+          <div class="edu-card">
+            <div class="edu-card-glow"></div>
+            <div class="edu-top">
+              <span class="edu-year">Higher Secondary (HSS)</span>
+              <span class="edu-score">Score: 68.33%</span>
+            </div>
+            <h3>Andrew's Matric Higher Secondary School</h3>
+            <p class="edu-inst"><i class="fas fa-map-marker-alt"></i> Vickramasingapuram, Tamil Nadu</p>
+            <p class="edu-desc">Completed Higher Secondary schooling, developing analytical problem-solving skills and a keen interest in computer science and programming.</p>
+            <div class="edu-campus-card" onclick="openCert('school.jpg', 'Andrew\'s Matric Higher Secondary School', 'Vickramasingapuram, Tamil Nadu', 'SSLC: 76% | HSS: 68.33%')" title="View Campus Photo">
+              <img src="school.jpg" alt="Andrew's Matric Higher Secondary School, Vickramasingapuram" />
+              <div class="edu-campus-overlay">
+                <i class="fas fa-expand-alt"></i>
+                <span>View Campus</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MILESTONE 3: SSLC -->
+        <div class="edu-item edu-left reveal-up">
+          <div class="edu-node">
+            <div class="edu-node-ring"></div>
+            <i class="fas fa-award"></i>
+          </div>
+          <div class="edu-card">
+            <div class="edu-card-glow"></div>
+            <div class="edu-top">
+              <span class="edu-year">Secondary School (SSLC)</span>
+              <span class="edu-score">Score: 76%</span>
+            </div>
+            <h3>Andrew's Matric Higher Secondary School</h3>
+            <p class="edu-inst"><i class="fas fa-map-marker-alt"></i> Vickramasingapuram, Tamil Nadu</p>
+            <p class="edu-desc">Built a solid academic foundation across mathematics, science, and logical reasoning with 76% aggregate marks.</p>
+            <div class="edu-tags">
+              <span>Mathematics</span><span>Science</span><span>Foundation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="skills section" id="skills">
+    <div class="container">
+      <div class="section-label reveal-side">03 — Skills</div>
+      <h2 class="section-heading split-heading">Tech <em>Stack</em></h2>
+      <div class="skills-marquee-wrap">
+        <div class="skills-marquee">
+          <div class="marquee-track" id="marqueeTrack">
+            <span class="m-pill"><i class="fab fa-python"></i> Python</span>
+            <span class="m-pill"><i class="fab fa-java"></i> Java</span>
+            <span class="m-pill"><i class="fab fa-html5"></i> HTML5</span>
+            <span class="m-pill"><i class="fab fa-css3-alt"></i> CSS3</span>
+            <span class="m-pill"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="m-pill"><i class="fab fa-react"></i> React.js</span>
+            <span class="m-pill"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+            <span class="m-pill"><i class="fas fa-database"></i> MySQL</span>
+            <span class="m-pill"><i class="fab fa-git-alt"></i> Git</span>
+            <span class="m-pill"><i class="fas fa-mobile-alt"></i> Flutter</span>
+            <span class="m-pill"><i class="fas fa-fire"></i> Firebase</span>
+            <span class="m-pill"><i class="fas fa-code"></i> VS Code</span>
+            <!-- duplicate for seamless loop -->
+            <span class="m-pill"><i class="fab fa-python"></i> Python</span>
+            <span class="m-pill"><i class="fab fa-java"></i> Java</span>
+            <span class="m-pill"><i class="fab fa-html5"></i> HTML5</span>
+            <span class="m-pill"><i class="fab fa-css3-alt"></i> CSS3</span>
+            <span class="m-pill"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="m-pill"><i class="fab fa-react"></i> React.js</span>
+            <span class="m-pill"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+            <span class="m-pill"><i class="fas fa-database"></i> MySQL</span>
+            <span class="m-pill"><i class="fab fa-git-alt"></i> Git</span>
+            <span class="m-pill"><i class="fas fa-mobile-alt"></i> Flutter</span>
+            <span class="m-pill"><i class="fas fa-fire"></i> Firebase</span>
+            <span class="m-pill"><i class="fas fa-code"></i> VS Code</span>
+          </div>
+        </div>
+      </div>
+      <div class="skills-grid reveal-up">
+        <div class="sk-block"><div class="sk-icon"><i class="fab fa-python"></i></div><span>Python</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fab fa-java"></i></div><span>Java</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fab fa-react"></i></div><span>React.js</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fab fa-js"></i></div><span>JavaScript</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fab fa-html5"></i></div><span>HTML5</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fab fa-css3-alt"></i></div><span>CSS3</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fab fa-bootstrap"></i></div><span>Bootstrap</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fas fa-database"></i></div><span>MySQL</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fab fa-git-alt"></i></div><span>Git</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fas fa-mobile-alt"></i></div><span>Flutter</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fas fa-fire"></i></div><span>Firebase</span></div>
+        <div class="sk-block"><div class="sk-icon"><i class="fas fa-code"></i></div><span>VS Code</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="experience section" id="experience">
+    <div class="container">
+      <div class="section-label reveal-side">04 — Experience</div>
+      <h2 class="section-heading split-heading">Work <em>History</em></h2>
+      <div class="exp-card reveal-up">
+        <div class="exp-left">
+          <span class="exp-num">01</span>
+          <div class="exp-line"></div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-header">
+            <div>
+              <h3>Full Stack Developer Intern</h3>
+              <p class="exp-company"><i class="fas fa-building"></i> TechVolt Software Pvt. Ltd</p>
+            </div>
+            <span class="exp-badge">Internship</span>
+          </div>
+          <ul class="exp-points">
+            <li>Developed a responsive <strong>Smart Parking Reservation System</strong> using HTML, CSS, JavaScript, and Bootstrap.</li>
+            <li>Implemented backend with <strong>Java & MySQL</strong> for parking slot management and reservations.</li>
+          </ul>
+          <div class="exp-tech">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Java</span><span>MySQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="projects section" id="projects">
+    <div class="container">
+      <div class="section-label reveal-side">05 — Projects</div>
+      <h2 class="section-heading split-heading">Featured <em>Work</em></h2>
+      <div class="projects-list">
+
+        <div class="proj-item reveal-up" data-index="01">
+          <div class="proj-num">01</div>
+          <div class="proj-content">
+            <div class="proj-top">
+              <div class="proj-icon-wrap"><i class="fas fa-wallet"></i></div>
+              <div class="proj-links-top">
+                <a href="#" class="proj-link-btn" data-magnetic><i class="fab fa-github"></i></a>
+                <a href="#" class="proj-link-btn" data-magnetic><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <h3>SmartWallet</h3>
+            <p>A personal finance app with expense tracking, income & budget management. Applied SOSTAC framework for digital marketing planning.</p>
+            <div class="proj-tech"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Android SDK</span><span>Java</span><span>MySQL</span></div>
+          </div>
+          <div class="proj-preview">
+            <div class="proj-preview-inner">
+              <i class="fas fa-wallet"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-item reveal-up" data-index="02">
+          <div class="proj-num">02</div>
+          <div class="proj-content">
+            <div class="proj-top">
+              <div class="proj-icon-wrap"><i class="fas fa-parking"></i></div>
+              <div class="proj-links-top">
+                <a href="#" class="proj-link-btn" data-magnetic><i class="fab fa-github"></i></a>
+                <a href="#" class="proj-link-btn" data-magnetic><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <h3>Smart Parking System</h3>
+            <p>Web-based parking reservation platform with driver login, real-time slot availability, reservations, and full admin management dashboard.</p>
+            <div class="proj-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Java</span><span>JSP</span><span>MySQL</span></div>
+          </div>
+          <div class="proj-preview">
+            <div class="proj-preview-inner">
+              <i class="fas fa-parking"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATIONS ===== -->
+  <section class="certifications section" id="certifications">
+    <div class="container">
+      <div class="section-label reveal-side">06 — Certifications</div>
+      <h2 class="section-heading split-heading">My <em>Achievements</em></h2>
+
+      <!-- 3D CINEMATIC REEL STAGE -->
+      <div class="cert-3d-stage-wrapper reveal-up">
+        <div class="cert-header-bar">
+          <div class="cert-tagline"><span class="dot-pulse"></span> 3D Cinematic Reel • Drag to Rotate • Click Card to Enlarge</div>
+          <div class="cert-nav-btns">
+            <button class="cert-arrow-btn" id="certSpinPrev" title="Spin Left" data-magnetic><i class="fas fa-chevron-left"></i></button>
+            <button class="cert-arrow-btn" id="certSpinPlay" title="Pause / Play" data-magnetic><i class="fas fa-pause"></i></button>
+            <button class="cert-arrow-btn" id="certSpinNext" title="Spin Right" data-magnetic><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div class="cert-3d-stage" id="cert3DStage">
+          <!-- Ambient Spotlight & Floor Glow -->
+          <div class="stage-spotlight"></div>
+          <div class="stage-floor-glow"></div>
+
+          <!-- 3D Rotating Cylinder Ring -->
+          <div class="cert-cylinder" id="certCylinder">
+
+            <!-- 1. Power BI -->
+            <div class="cylinder-item" data-index="0" onclick="openCert('certificates/cert-powerbi.jpg','Power BI for Beginners','Microsoft + Simplilearn SkillUP','Nov 23, 2025')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-powerbi.jpg" alt="Power BI" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag">Completion</span>
+                  <h4>Power BI for Beginners</h4>
+                  <p><i class="fab fa-microsoft"></i> Microsoft + Simplilearn</p>
+                  <small><i class="fas fa-calendar-alt"></i> Nov 23, 2025</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Git vs GitHub -->
+            <div class="cylinder-item" data-index="1" onclick="openCert('certificates/cert-git-github.jpg','GIT vs GITHUB Workshop','Microsoft Students Chapter — RIT','Sep 26, 2025')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-git-github.jpg" alt="Git GitHub" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag">Participation</span>
+                  <h4>GIT vs GITHUB Workshop</h4>
+                  <p><i class="fas fa-university"></i> Microsoft Students Chapter</p>
+                  <small><i class="fas fa-calendar-alt"></i> Sep 26, 2025</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Talrop Industrial Visit -->
+            <div class="cylinder-item" data-index="2" onclick="openCert('certificates/cert-talrop.jpg','Talrop Industrial Visit','Talrop IT HQ, Kochi','Feb 09, 2026')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-talrop.jpg" alt="Talrop" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag">Participation</span>
+                  <h4>Talrop Industrial Visit</h4>
+                  <p><i class="fas fa-industry"></i> Talrop IT HQ, Kochi</p>
+                  <small><i class="fas fa-calendar-alt"></i> Feb 09, 2026</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. AI Low Code / No Code -->
+            <div class="cylinder-item" data-index="3" onclick="openCert('certificates/cert-ai-lowcode.jpg','AI Powered Low Code / No Code','Dept of IT — RIT','Oct 25, 2025')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-ai-lowcode.jpg" alt="AI Workshop" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag">Participation</span>
+                  <h4>AI Powered Low Code</h4>
+                  <p><i class="fas fa-robot"></i> Dept of IT — RIT</p>
+                  <small><i class="fas fa-calendar-alt"></i> Oct 25, 2025</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Online Quiz -->
+            <div class="cylinder-item" data-index="4" onclick="openCert('certificates/cert-quiz-aptitude.jpg','Online Quiz — General Aptitude','Institution of Engineers India','Sep 26–28, 2025')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-quiz-aptitude.jpg" alt="Quiz" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag">Participation</span>
+                  <h4>Online Quiz — Aptitude</h4>
+                  <p><i class="fas fa-calculator"></i> Institution of Engineers</p>
+                  <small><i class="fas fa-calendar-alt"></i> Sep 2025</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. ISTE State Level 2026 -->
+            <div class="cylinder-item" data-index="5" onclick="openCert('certificates/cert-iste-state-2026.jpg','ISTE Ramanujan Math — State Level','ISTE Tamilnadu Section','Feb 14–15, 2026')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-iste-state-2026.jpg" alt="ISTE State" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag gold">🏆 National Level</span>
+                  <h4>ISTE Ramanujan Math — State</h4>
+                  <p><i class="fas fa-award"></i> ISTE Tamilnadu Section</p>
+                  <small><i class="fas fa-calendar-alt"></i> Feb 14–15, 2026</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. ISTE 2024 -->
+            <div class="cylinder-item" data-index="6" onclick="openCert('certificates/cert-iste-2024.jpg','ISTE Ramanujan Math — State Level 2024','ISTE Tamilnadu Section','Nov 09–10, 2024')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-iste-2024.jpg" alt="ISTE 2024" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag gold">🏆 National Level</span>
+                  <h4>ISTE Ramanujan Math 2024</h4>
+                  <p><i class="fas fa-award"></i> ISTE Tamilnadu Section</p>
+                  <small><i class="fas fa-calendar-alt"></i> Nov 09–10, 2024</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. ISTE Chapter Level 2026 -->
+            <div class="cylinder-item" data-index="7" onclick="openCert('certificates/cert-iste-chapter-2026.jpg','ISTE Ramanujan Math — Chapter Level','ISTE Tamilnadu Section','Jan 24–25, 2026')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-iste-chapter-2026.jpg" alt="ISTE Chapter" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag gold">🏆 National Level</span>
+                  <h4>ISTE Ramanujan Math — Chapter</h4>
+                  <p><i class="fas fa-award"></i> ISTE Tamilnadu Section</p>
+                  <small><i class="fas fa-calendar-alt"></i> Jan 24–25, 2026</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 9. Salesforce -->
+            <div class="cylinder-item" data-index="8" onclick="openCert('certificates/cert-salesforce.jpg','Salesforce Workshop & Career Guidance','DigiKAS India + AJSD Academy','Feb 12–13, 2026')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-salesforce.jpg" alt="Salesforce" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag">Completion</span>
+                  <h4>Salesforce Workshop</h4>
+                  <p><i class="fas fa-cloud"></i> DigiKAS India + AJSD</p>
+                  <small><i class="fas fa-calendar-alt"></i> Feb 12–13, 2026</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10. PALS FSDP Merit -->
+            <div class="cylinder-item" data-index="9" onclick="openCert('certificates/cert-pals-fsdp.jpg','PALS FSDP — Current Technology Trends & Emerging Industry Opportunities','PALS (Alumni Fraternity of IITs) — Ramco Institute of Technology','July 22–24, 2026')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-pals-fsdp.jpg" alt="PALS FSDP Merit" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag gold">★ Certificate of Merit</span>
+                  <h4>PALS FSDP — Tech Trends</h4>
+                  <p><i class="fas fa-graduation-cap"></i> PALS (Alumni of IITs) - RIT</p>
+                  <small><i class="fas fa-calendar-alt"></i> July 22–24, 2026</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11. Hackfinity 3.0 -->
+            <div class="cylinder-item" data-index="10" onclick="openCert('certificates/cert-hackfinity.jpg','HACKFINITY 3.0 — AI & Data Science Hackathon','Department of AI & DS — Ramco Institute of Technology','September 18 & 19, 2026')">
+              <div class="cyl-card-inner">
+                <div class="cyl-img-wrap">
+                  <img src="certificates/cert-hackfinity.jpg" alt="Hackfinity 3.0" />
+                  <div class="cyl-hover-overlay"><i class="fas fa-search-plus"></i> <span>View</span></div>
+                </div>
+                <div class="cyl-body">
+                  <span class="cert-tag">Hackathon</span>
+                  <h4>HACKFINITY 3.0</h4>
+                  <p><i class="fas fa-code"></i> Dept of AI & DS — RIT</p>
+                  <small><i class="fas fa-calendar-alt"></i> Sep 18–19, 2026</small>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="soft-section reveal-up">
+        <h3>Soft Skills</h3>
+        <div class="soft-row">
+          <span class="soft-pill"><i class="fas fa-lightbulb"></i> Problem-Solving</span>
+          <span class="soft-pill"><i class="fas fa-comments"></i> Communication</span>
+          <span class="soft-pill"><i class="fas fa-brain"></i> Logical Thinking</span>
+          <span class="soft-pill"><i class="fas fa-sync-alt"></i> Adaptability</span>
+          <span class="soft-pill"><i class="fas fa-users"></i> Team Collaboration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="section-label reveal-side">07 — Contact</div>
+      <div class="contact-layout">
+        <div class="contact-left">
+          <h2 class="section-heading split-heading">Let's <em>Connect</em></h2>
+          <p class="reveal-up">Open to internship opportunities, collaborations and exciting projects. Let's build something amazing together!</p>
+          <div class="contact-links reveal-up">
+            <a href="mailto:balakarthick307@gmail.com" class="c-link" data-magnetic><i class="fas fa-envelope"></i><span>balakarthick307@gmail.com</span><i class="fas fa-arrow-right c-arrow"></i></a>
+            <a href="tel:+919342231157" class="c-link" data-magnetic><i class="fas fa-phone"></i><span>+91 93422 31157</span><i class="fas fa-arrow-right c-arrow"></i></a>
+            <a href="https://linkedin.com/" target="_blank" class="c-link" data-magnetic><i class="fab fa-linkedin"></i><span>LinkedIn Profile</span><i class="fas fa-arrow-right c-arrow"></i></a>
+            <a href="https://github.com/" target="_blank" class="c-link" data-magnetic><i class="fab fa-github"></i><span>GitHub Profile</span><i class="fas fa-arrow-right c-arrow"></i></a>
+          </div>
+        </div>
+        <form class="contact-form reveal-up" id="contactForm">
+          <div class="form-row">
+            <div class="form-field">
+              <input type="text" id="name" placeholder=" " required />
+              <label for="name">Your Name</label>
+            </div>
+            <div class="form-field">
+              <input type="email" id="email" placeholder=" " required />
+              <label for="email">Email</label>
+            </div>
+          </div>
+          <div class="form-field">
+            <input type="text" id="subject" placeholder=" " required />
+            <label for="subject">Subject</label>
+          </div>
+          <div class="form-field">
+            <textarea id="message" rows="5" placeholder=" " required></textarea>
+            <label for="message">Message</label>
+          </div>
+          <button type="submit" class="btn-mag btn-primary-mag submit-btn" data-magnetic>
+            <span>Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">BK<span>.</span></div>
+      <p>Designed & Built by <strong>Bala Karthick B</strong> ❤️</p>
+      <p class="footer-copy">© 2026 All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CERT MODAL -->
+  <div class="cert-modal" id="certModal" onclick="closeCert(event)">
+    <div class="cert-modal-box">
+      <button class="cert-close" onclick="closeCertBtn()"><i class="fas fa-times"></i></button>
+      <img id="certModalImg" src="" alt="Certificate" />
+      <div class="cert-modal-info">
+        <h3 id="certModalTitle"></h3>
+        <p id="certModalOrg"></p>
+        <small id="certModalDate"></small>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
