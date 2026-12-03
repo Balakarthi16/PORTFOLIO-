@@ -7,12 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- AMBIENT AURORA & CYBER GRID -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="bg-spotlight" id="bgSpotlight"></div>
+  </div>
 
   <!-- CANVAS PARTICLES -->
   <canvas id="particleCanvas"></canvas>
@@ -45,6 +51,7 @@
       <li><a href="#certifications" data-text="Certifications">Certifications</a></li>
       <li><a href="#contact" data-text="Contact">Contact</a></li>
     </ul>
+    <a href="#contact" class="nav-cta" data-magnetic>Hire Me</a>
     <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
   </nav>
 
@@ -52,10 +59,27 @@
   <section class="hero" id="hero">
     <div class="hero-bg-text">DEVELOPER</div>
 
-    <!-- HERO PHOTO -->
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-ring">
-        <img src="photo.jpg" alt="Bala Karthick B" class="hero-photo" />
+    <!-- HERO PHOTO (TILTED 3D + EFFECTS) -->
+    <div class="hero-photo-wrap" id="hero3dWrap">
+      <div class="hero-3d-card" id="hero3dCard">
+        <!-- Offset 3D Glowing Back Frame -->
+        <div class="hero-back-frame"></div>
+
+        <!-- Portrait Card with Spinning Neon Border & Glass Sheen -->
+        <div class="hero-photo-ring">
+          <div class="hero-ring-spin"></div>
+          <div class="hero-photo-inner">
+            <img src="photo.jpg" alt="Bala Karthick B" class="hero-photo" />
+            <div class="hero-shine-sweep"></div>
+            <div class="hero-photo-vignette"></div>
+          </div>
+        </div>
+
+        <!-- Sleek Floating Glass Title Tag -->
+        <div class="hero-img-title">
+          <span class="badge-dot"></span>
+          <span>Bala Karthick B • Dev</span>
+        </div>
       </div>
       <div class="hero-photo-glow"></div>
     </div>
@@ -65,7 +89,8 @@
         <span class="dot-pulse"></span> Available for Opportunities
       </div>
       <div class="hero-name-wrap">
-        <h1 class="hero-name split-text" id="heroName">Bala Karthick B</h1>
+        <h1 class="hero-name split-text" id="heroName">BALA KARTHICK B</h1>
+        <div class="hero-name-bar"></div>
       </div>
       <div class="hero-role-wrap">
         <div class="hero-role-line"></div>
@@ -142,18 +167,18 @@
             With hands-on experience as a <strong>Full Stack Developer Intern at TechVolt Software Pvt. Ltd</strong>, I've built production-ready applications using modern web technologies.
           </p>
           <div class="about-info-list reveal-up">
-            <div class="ai-item"><i class="fas fa-graduation-cap"></i><div><strong>Education (College)</strong><span>B.Tech CSBS — Ramco Institute of Technology, 2028 (CGPA: 7.2/10)</span></div></div>
+            <div class="ai-item"><i class="fas fa-graduation-cap"></i><div><strong>Education (College)</strong><span>B.Tech CSBS — Ramco Institute of Technology (Graduation: 2028 • CGPA: 7.2/10)</span></div></div>
             <div class="ai-item school-item">
               <i class="fas fa-school"></i>
               <div class="school-details">
                 <strong>Schooling</strong>
                 <span>Andrew's Matric Higher Secondary School, Vickramasingapuram</span>
                 <div class="school-marks">
-                  <span>SSLC: 76%</span>
-                  <span>HSS: 68.33%</span>
+                  <span>SSLC (2022): 76%</span>
+                  <span>HSC (2024): 68.33%</span>
                 </div>
               </div>
-              <div class="school-thumb" onclick="openCert('school.jpg', 'Andrew\'s Matric Higher Secondary School', 'Vickramasingapuram', 'SSLC: 76% | HSS: 68.33%')" title="View School Photo">
+              <div class="school-thumb" onclick="openCert('school.jpg', 'Andrew\'s Matric Higher Secondary School', 'Vickramasingapuram', 'SSLC (2022): 76% | HSC (2024): 68.33%')" title="View School Photo">
                 <img src="school.jpg" alt="Andrew's Matric Higher Secondary School, Vickramasingapuram" />
                 <div class="school-thumb-overlay"><i class="fas fa-expand-alt"></i></div>
               </div>
@@ -187,7 +212,7 @@
           <div class="edu-card">
             <div class="edu-card-glow"></div>
             <div class="edu-top">
-              <span class="edu-year"><span class="dot-pulse"></span> Present — 2028</span>
+              <span class="edu-year"><span class="dot-pulse"></span> 2024 – 2028 • Graduation: 2028</span>
               <span class="edu-score">CGPA: 7.2 / 10</span>
             </div>
             <h3>B.Tech — Computer Science &amp; Business Systems</h3>
@@ -195,6 +220,13 @@
             <p class="edu-desc">Pursuing undergraduate engineering with a strong blend of full-stack software development, data structures, databases, and business systems.</p>
             <div class="edu-tags">
               <span>Java</span><span>Python</span><span>React.js</span><span>SQL &amp; MySQL</span>
+            </div>
+            <div class="edu-campus-card" onclick="openCert('college.jpg', 'Ramco Institute of Technology', 'B.Tech — Computer Science &amp; Business Systems', 'Graduation: 2028 | CGPA: 7.2 / 10')" title="View College Campus">
+              <img src="college.jpg" alt="Ramco Institute of Technology Campus" />
+              <div class="edu-campus-overlay">
+                <i class="fas fa-expand-alt"></i>
+                <span>View Campus</span>
+              </div>
             </div>
           </div>
         </div>
@@ -208,13 +240,13 @@
           <div class="edu-card">
             <div class="edu-card-glow"></div>
             <div class="edu-top">
-              <span class="edu-year">Higher Secondary (HSS)</span>
+              <span class="edu-year">Higher Secondary (HSC) • Passout: 2024</span>
               <span class="edu-score">Score: 68.33%</span>
             </div>
             <h3>Andrew's Matric Higher Secondary School</h3>
             <p class="edu-inst"><i class="fas fa-map-marker-alt"></i> Vickramasingapuram, Tamil Nadu</p>
             <p class="edu-desc">Completed Higher Secondary schooling, developing analytical problem-solving skills and a keen interest in computer science and programming.</p>
-            <div class="edu-campus-card" onclick="openCert('school.jpg', 'Andrew\'s Matric Higher Secondary School', 'Vickramasingapuram, Tamil Nadu', 'SSLC: 76% | HSS: 68.33%')" title="View Campus Photo">
+            <div class="edu-campus-card" onclick="openCert('school.jpg', 'Andrew\'s Matric Higher Secondary School', 'Higher Secondary (HSC) — Vickramasingapuram', 'Passout: 2024 | Score: 68.33%')" title="View Campus Photo">
               <img src="school.jpg" alt="Andrew's Matric Higher Secondary School, Vickramasingapuram" />
               <div class="edu-campus-overlay">
                 <i class="fas fa-expand-alt"></i>
@@ -233,7 +265,7 @@
           <div class="edu-card">
             <div class="edu-card-glow"></div>
             <div class="edu-top">
-              <span class="edu-year">Secondary School (SSLC)</span>
+              <span class="edu-year">Secondary School (SSLC) • Passout: 2022</span>
               <span class="edu-score">Score: 76%</span>
             </div>
             <h3>Andrew's Matric Higher Secondary School</h3>
@@ -241,6 +273,13 @@
             <p class="edu-desc">Built a solid academic foundation across mathematics, science, and logical reasoning with 76% aggregate marks.</p>
             <div class="edu-tags">
               <span>Mathematics</span><span>Science</span><span>Foundation</span>
+            </div>
+            <div class="edu-campus-card" onclick="openCert('sslc-school.jpg', 'Andrew\'s Matric Higher Secondary School', 'Secondary School (SSLC) — Vickramasingapuram', 'Passout: 2022 | Score: 76%')" title="View School Photo">
+              <img src="sslc-school.jpg" alt="Andrew's Matric Higher Secondary School, Vickramasingapuram" />
+              <div class="edu-campus-overlay">
+                <i class="fas fa-expand-alt"></i>
+                <span>View Campus</span>
+              </div>
             </div>
           </div>
         </div>
@@ -665,6 +704,15 @@
         <small id="certModalDate"></small>
       </div>
     </div>
+  </div>
+
+  <!-- THEME PALETTE DOCK -->
+  <div class="theme-dock" id="themeDock" title="Switch Color Theme">
+    <span class="theme-dock-icon"><i class="fas fa-palette"></i></span>
+    <button class="theme-swatch active" data-theme="crimson" title="Crimson Gold" style="--sw1:#ff2e4c;--sw2:#ffb703;"></button>
+    <button class="theme-swatch" data-theme="cyber" title="Cyber Neon" style="--sw1:#00f5d4;--sw2:#9d4edd;"></button>
+    <button class="theme-swatch" data-theme="emerald" title="Royal Emerald" style="--sw1:#10b981;--sw2:#f59e0b;"></button>
+    <button class="theme-swatch" data-theme="solar" title="Solar Flare" style="--sw1:#ff5400;--sw2:#ffbd00;"></button>
   </div>
 
   <script src="script.js"></script>
