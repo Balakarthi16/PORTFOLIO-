@@ -106,6 +106,10 @@
           <span>View Work</span>
           <i class="fas fa-arrow-right"></i>
         </a>
+        <button type="button" class="btn-mag btn-cv-mag" onclick="openCvModal()" data-magnetic>
+          <i class="fas fa-file-alt"></i>
+          <span>View / Download CV</span>
+        </button>
         <a href="#contact" class="btn-mag btn-ghost-mag" data-magnetic>
           <span>Contact Me</span>
         </a>
@@ -748,6 +752,38 @@
         <h3 id="certModalTitle"></h3>
         <p id="certModalOrg"></p>
         <small id="certModalDate"></small>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV MODAL -->
+  <div class="cert-modal cv-modal" id="cvModal" onclick="closeCvModal(event)">
+    <div class="cv-modal-box">
+      <div class="cv-modal-head">
+        <div class="cv-modal-title">
+          <i class="fas fa-file-pdf"></i>
+          <div>
+            <h3>Bala Karthick B — CV / Resume</h3>
+            <small>B.Tech CS &amp; Business Systems • Full Stack Developer</small>
+          </div>
+        </div>
+        <div class="cv-modal-actions">
+          <a href="Bala_Karthick_B_CV.pdf" download="Bala_Karthick_B_CV.pdf" class="cv-dl-btn primary" data-magnetic>
+            <i class="fas fa-download"></i> <span>PDF</span>
+          </a>
+          <a href="Bala_Karthick_B_CV.docx" download="Bala_Karthick_B_CV.docx" class="cv-dl-btn" data-magnetic>
+            <i class="fas fa-file-word"></i> <span>DOCX</span>
+          </a>
+          <a href="Bala_Karthick_B_CV.pdf" target="_blank" class="cv-dl-btn" title="Open in New Tab">
+            <i class="fas fa-external-link-alt"></i>
+          </a>
+          <button type="button" class="cv-close-btn" onclick="closeCvModalBtn()" aria-label="Close CV">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="cv-frame-wrap">
+        <iframe id="cvFrame" src="" title="Bala Karthick B CV"></iframe>
       </div>
     </div>
   </div>

@@ -492,7 +492,28 @@ function openCert(src, title, org, date) {
 }
 function closeCert(e) { if (e.target.id === 'certModal') closeCertBtn(); }
 function closeCertBtn() { document.getElementById('certModal').classList.remove('active'); document.body.style.overflow = ''; }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCertBtn(); });
+
+/* ===== CV PREVIEW MODAL ===== */
+function openCvModal() {
+  const modal = document.getElementById('cvModal');
+  const frame = document.getElementById('cvFrame');
+  if (frame && !frame.getAttribute('src')) {
+    frame.setAttribute('src', 'Bala_Karthick_B_CV.pdf#view=FitH');
+  }
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeCvModal(e) { if (e.target.id === 'cvModal') closeCvModalBtn(); }
+function closeCvModalBtn() {
+  document.getElementById('cvModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeCertBtn();
+    closeCvModalBtn();
+  }
+});
 
 /* ===== CINEMATIC 3D CERTIFICATE REEL ENGINE ===== */
 const stage = document.getElementById('cert3DStage');

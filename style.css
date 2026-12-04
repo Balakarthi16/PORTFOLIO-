@@ -378,6 +378,17 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
   box-shadow:0 6px 24px var(--red-glow);
 }
 .btn-primary-mag:hover{box-shadow:0 0 14px var(--red), 0 0 40px var(--red-glow), 0 0 70px rgba(255,183,3,0.22)}
+.btn-cv-mag{
+  background:linear-gradient(135deg, rgba(255,183,3,0.16), rgba(255,46,76,0.16));
+  color:var(--accent2);
+  border:1.5px solid rgba(255,183,3,0.48);
+  box-shadow:0 4px 20px rgba(255,183,3,0.16);
+}
+.btn-cv-mag:hover{
+  background:linear-gradient(135deg, var(--accent2), var(--red));
+  color:#fff;border-color:transparent;
+  box-shadow:0 0 22px rgba(255,183,3,0.45), 0 0 40px var(--red-glow);
+}
 .btn-ghost-mag{
   background:transparent;color:var(--text);
   border:1.5px solid rgba(255,255,255,.2);
@@ -1245,6 +1256,51 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
 .cert-modal-info h3{font-size:1rem;font-weight:700;margin-bottom:4px}
 .cert-modal-info p{font-size:.85rem;color:var(--text2)}
 .cert-modal-info small{font-size:.78rem;color:rgba(255,255,255,.35)}
+
+/* ===== CV PREVIEW MODAL ===== */
+.cv-modal-box{
+  position:relative;max-width:900px;width:100%;
+  background:#0d0407;border:1px solid var(--border-r);border-radius:22px;
+  overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,0.85), 0 0 50px var(--red-glow);
+  animation:modalIn .4s cubic-bezier(.34,1.56,.64,1);
+  display:flex;flex-direction:column;
+}
+.cv-modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 24px;border-bottom:1px solid var(--border);
+  background:linear-gradient(to right, rgba(255,46,76,0.12), rgba(255,183,3,0.06));
+  flex-wrap:wrap;
+}
+.cv-modal-title{display:flex;align-items:center;gap:12px}
+.cv-modal-title i{font-size:1.5rem;color:var(--accent2)}
+.cv-modal-title h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:2px}
+.cv-modal-title small{font-size:.74rem;color:var(--text2)}
+.cv-modal-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cv-dl-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:50px;font-size:.78rem;font-weight:600;
+  color:#fff;background:rgba(255,255,255,0.07);border:1px solid var(--border);
+  transition:.3s var(--ease);cursor:pointer;
+}
+.cv-dl-btn:hover{border-color:var(--red);color:var(--red-bright);transform:translateY(-2px)}
+.cv-dl-btn.primary{
+  background:linear-gradient(135deg, var(--red), var(--accent2));
+  border-color:transparent;box-shadow:0 4px 18px var(--red-glow);
+}
+.cv-dl-btn.primary:hover{color:#fff;box-shadow:0 0 24px var(--red-glow)}
+.cv-close-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,46,76,0.16);border:1px solid rgba(255,46,76,0.35);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.3s;
+}
+.cv-close-btn:hover{background:var(--red)}
+.cv-frame-wrap{width:100%;height:72vh;background:#1a1a1f}
+.cv-frame-wrap iframe{width:100%;height:100%;border:none}
+@media(max-width:768px){
+  .cv-frame-wrap{height:60vh}
+  .cv-modal-head{padding:14px 16px}
+}
 
 /* ===== FOOTER ===== */
 .footer{padding:50px 40px;border-top:1px solid var(--border);text-align:center;position:relative;z-index:1}
