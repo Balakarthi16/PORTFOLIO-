@@ -217,7 +217,7 @@ function followCursor() {
 }
 followCursor();
 
-document.querySelectorAll('a,button,.cert-card,.sk-block,.soft-pill,.btn-mag,.social-link,.proj-link-btn,.edu-campus-card,.school-thumb').forEach(el => {
+document.querySelectorAll('a,button,.cert-card,.sk-block,.soft-pill,.btn-mag,.social-link,.proj-link-btn,.edu-campus-card,.school-thumb,.exp-cert-vault').forEach(el => {
   el.addEventListener('mouseenter', () => follower.classList.add('big'));
   el.addEventListener('mouseleave', () => follower.classList.remove('big'));
 });
@@ -515,10 +515,10 @@ if (stage && cylinder && items.length > 0) {
   let isHovered = false;
 
   function getRadius() {
-    if (window.innerWidth < 480) return 300;
-    if (window.innerWidth < 768) return 380;
-    if (window.innerWidth < 1200) return 460;
-    return 520;
+    if (window.innerWidth < 480) return 320;
+    if (window.innerWidth < 768) return 400;
+    if (window.innerWidth < 1200) return 490;
+    return 545;
   }
 
   function arrangeItems() {
