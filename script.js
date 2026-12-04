@@ -217,7 +217,7 @@ function followCursor() {
 }
 followCursor();
 
-document.querySelectorAll('a,button,.cert-card,.sk-block,.soft-pill,.btn-mag,.social-link,.proj-link-btn,.edu-campus-card,.school-thumb,.exp-cert-vault').forEach(el => {
+document.querySelectorAll('a,button,.cert-card,.sk-block,.soft-pill,.btn-mag,.social-link,.proj-link-btn,.edu-campus-card,.school-thumb,.exp-cert-vault,.sw-thumb,.sw-screen-viewport').forEach(el => {
   el.addEventListener('mouseenter', () => follower.classList.add('big'));
   el.addEventListener('mouseleave', () => follower.classList.remove('big'));
 });
@@ -481,8 +481,10 @@ form && form.addEventListener('submit', e => {
   }, 3000);
 });
 
-/* ===== CERT MODAL ===== */
+/* ===== CERT / GALLERY MODAL ===== */
 function openCert(src, title, org, date) {
+  const nav = document.getElementById('swModalNav');
+  if (nav) nav.classList.remove('active');
   document.getElementById('certModalImg').src = src;
   document.getElementById('certModalTitle').textContent = title;
   document.getElementById('certModalOrg').textContent = org;
@@ -492,6 +494,93 @@ function openCert(src, title, org, date) {
 }
 function closeCert(e) { if (e.target.id === 'certModal') closeCertBtn(); }
 function closeCertBtn() { document.getElementById('certModal').classList.remove('active'); document.body.style.overflow = ''; }
+
+/* ===== SMARTWALLET 3D SHOWCASE ENGINE ===== */
+const SW_SCREENS = [
+  { src: 'projects/smartwallet/01-onboarding.png', label: '01/11 • Onboarding', title: 'SmartWallet (AppMark) — Onboarding', desc: 'Your World, In Your Pocket • Mobile Launch Welcome Screen' },
+  { src: 'projects/smartwallet/02-login.png', label: '02/11 • Login', title: 'SmartWallet — Authentication', desc: 'Secure Email Login & One-Click College Demo Account' },
+  { src: 'projects/smartwallet/03-dashboard.jpg', label: '03/11 • Dashboard', title: 'SmartWallet — Financial Hub Dashboard', desc: 'Real-Time Balance (₹36,780), AES-256 Encryption & Weekly Spending Trends' },
+  { src: 'projects/smartwallet/04-transactions.png', label: '04/11 • Transactions', title: 'SmartWallet — Transaction History', desc: 'Searchable & Category-Filtered Expense & Income Ledger' },
+  { src: 'projects/smartwallet/05-budget.jpg', label: '05/11 • Budgets', title: 'SmartWallet — Budget Management', desc: 'Monthly Expense Thresholds & Category Breakdown Bars' },
+  { src: 'projects/smartwallet/06-analytics.jpg', label: '06/11 • Analytics', title: 'SmartWallet — Financial Analytics', desc: 'Smart Spending Insights & Category Donut Breakdown' },
+  { src: 'projects/smartwallet/07-marketing-admin.png', label: '07/11 • Marketing Admin', title: 'AppMark Marketing Suite — Admin Dashboard', desc: 'Visitors (12,458), Downloads (8,732) & 68% Campaign Conversion' },
+  { src: 'projects/smartwallet/08-campaigns.png', label: '08/11 • Campaigns', title: 'AppMark — Campaign Manager', desc: 'Instagram Reels, Google Ads, Email Drip, SEO & ASO Tracking' },
+  { src: 'projects/smartwallet/09-sostac.png', label: '09/11 • SOSTAC®', title: 'PR Smith SOSTAC® Planning Framework', desc: 'Situation, Objectives, Strategy, Tactics, Action & Control Blueprint' },
+  { src: 'projects/smartwallet/10-landing.png', label: '10/11 • App Landing', title: 'SmartWallet — Promotional Landing Page', desc: 'Mobile Mockup Showcase & AES-256-GCM Security Highlights' },
+  { src: 'projects/smartwallet/11-security-lab.png', label: '11/11 • Security Lab', title: 'Security & Cryptography Lab', desc: 'AES-256-GCM Encryption, Salted SHA-256 & 128-bit MAC Demonstration' }
+];
+
+let swIndex = 0;
+let swModalIdx = 0;
+let swAuto = true;
+let swHover = false;
+
+const swStage = document.getElementById('swStage');
+const swDevice3d = document.getElementById('swDevice3d');
+const swMainImg = document.getElementById('swMainImg');
+const swViewport = document.getElementById('swViewport');
+const swScreenLabel = document.getElementById('swScreenLabel');
+const swThumbs = document.querySelectorAll('.sw-thumb');
+const swPrevBtn = document.getElementById('swPrevBtn');
+const swNextBtn = document.getElementById('swNextBtn');
+const swPlayBtn = document.getElementById('swPlayBtn');
+
+function setSwScreen(idx) {
+  swIndex = (idx + SW_SCREENS.length) % SW_SCREENS.length;
+  const item = SW_SCREENS[swIndex];
+  if (swViewport) swViewport.classList.add('sw-animating');
+  setTimeout(() => {
+    if (swMainImg) swMainImg.src = item.src;
+    if (swScreenLabel) swScreenLabel.textContent = item.label;
+    if (swViewport) swViewport.classList.remove('sw-animating');
+  }, 160);
+  swThumbs.forEach(t => t.classList.toggle('active', parseInt(t.dataset.sw, 10) === swIndex));
+}
+
+swThumbs.forEach(t => {
+  t.addEventListener('click', () => setSwScreen(parseInt(t.dataset.sw, 10)));
+});
+if (swPrevBtn) swPrevBtn.addEventListener('click', e => { e.stopPropagation(); setSwScreen(swIndex - 1); });
+if (swNextBtn) swNextBtn.addEventListener('click', e => { e.stopPropagation(); setSwScreen(swIndex + 1); });
+if (swPlayBtn) {
+  swPlayBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    swAuto = !swAuto;
+    swPlayBtn.innerHTML = swAuto ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+  });
+}
+
+if (swStage && swDevice3d) {
+  swStage.addEventListener('mouseenter', () => { swHover = true; });
+  swStage.addEventListener('mouseleave', () => {
+    swHover = false;
+    swDevice3d.style.transform = 'rotateY(-9deg) rotateX(4deg)';
+  });
+  swStage.addEventListener('mousemove', e => {
+    const r = swStage.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    swDevice3d.style.transform = `rotateY(${(-6 + nx * 12).toFixed(2)}deg) rotateX(${(2 - ny * 10).toFixed(2)}deg) scale(1.02)`;
+  });
+  setInterval(() => {
+    if (swAuto && !swHover) setSwScreen(swIndex + 1);
+  }, 3200);
+}
+
+function openSwGallery(idx) {
+  swModalIdx = (idx + SW_SCREENS.length) % SW_SCREENS.length;
+  const item = SW_SCREENS[swModalIdx];
+  const nav = document.getElementById('swModalNav');
+  if (nav) nav.classList.add('active');
+  document.getElementById('certModalImg').src = item.src;
+  document.getElementById('certModalTitle').textContent = item.title;
+  document.getElementById('certModalOrg').textContent = item.desc;
+  document.getElementById('certModalDate').textContent = `SmartWallet Screen ${swModalIdx + 1} of ${SW_SCREENS.length}`;
+  document.getElementById('certModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function openSwCurrent() { openSwGallery(swIndex); }
+function stepSwModal(dir) { openSwGallery(swModalIdx + dir); }
 
 /* ===== CV PREVIEW MODAL ===== */
 function openCvModal() {
@@ -512,6 +601,12 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeCertBtn();
     closeCvModalBtn();
+  }
+  const modalActive = document.getElementById('certModal').classList.contains('active');
+  const navActive = document.getElementById('swModalNav')?.classList.contains('active');
+  if (modalActive && navActive) {
+    if (e.key === 'ArrowRight') stepSwModal(1);
+    if (e.key === 'ArrowLeft') stepSwModal(-1);
   }
 });
 

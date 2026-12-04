@@ -411,24 +411,64 @@
       <h2 class="section-heading split-heading">Featured <em>Work</em></h2>
       <div class="projects-list">
 
-        <div class="proj-item reveal-up" data-index="01">
+        <div class="proj-item proj-featured reveal-up" data-index="01">
           <div class="proj-num">01</div>
           <div class="proj-content">
             <div class="proj-top">
-              <div class="proj-icon-wrap"><i class="fas fa-wallet"></i></div>
+              <div class="proj-title-badges">
+                <div class="proj-icon-wrap"><i class="fas fa-mobile-alt"></i></div>
+                <span class="proj-app-pill"><i class="fas fa-sparkles"></i> Mobile App + Marketing Suite</span>
+              </div>
               <div class="proj-links-top">
-                <a href="#" class="proj-link-btn" data-magnetic><i class="fab fa-github"></i></a>
-                <a href="#" class="proj-link-btn" data-magnetic><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/Balakarthi16" target="_blank" class="proj-link-btn" data-magnetic title="GitHub"><i class="fab fa-github"></i></a>
+                <button type="button" class="proj-link-btn" onclick="openSwGallery(0)" data-magnetic title="View All 11 Screens"><i class="fas fa-images"></i></button>
               </div>
             </div>
-            <h3>SmartWallet</h3>
-            <p>A personal finance app with expense tracking, income & budget management. Applied SOSTAC framework for digital marketing planning.</p>
-            <div class="proj-tech"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Android SDK</span><span>Java</span><span>MySQL</span></div>
+            <h3>SmartWallet <span class="proj-sub">(AppMark)</span></h3>
+            <p>A personal finance mobile application with expense tracking, income &amp; budget management, <strong>AES-256-GCM</strong> security vault, financial analytics, and an integrated <strong>PR Smith SOSTAC®</strong> digital marketing launch suite.</p>
+            <div class="proj-tech"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Android SDK</span><span>AES-256-GCM</span><span>SOSTAC®</span><span>Java</span><span>MySQL</span></div>
           </div>
-          <div class="proj-preview">
-            <div class="proj-preview-inner">
-              <i class="fas fa-wallet"></i>
+
+          <!-- 3D INTERACTIVE MOBILE APP SHOWCASE STAGE -->
+          <div class="sw-stage" id="swStage">
+            <div class="sw-device-3d" id="swDevice3d">
+              <!-- Floating 3D Feature Badges -->
+              <div class="sw-float-chip chip-1"><i class="fas fa-shield-alt"></i> AES-256-GCM</div>
+              <div class="sw-float-chip chip-2"><i class="fas fa-rocket"></i> SOSTAC® Suite</div>
+
+              <!-- Sleek 3D Device Bezel -->
+              <div class="sw-device-frame">
+                <div class="sw-device-bar">
+                  <div class="sw-dots"><span></span><span></span><span></span></div>
+                  <div class="sw-screen-label" id="swScreenLabel">01/11 • Onboarding</div>
+                  <div class="sw-device-controls">
+                    <button type="button" id="swPrevBtn" title="Previous Screen"><i class="fas fa-chevron-left"></i></button>
+                    <button type="button" id="swPlayBtn" title="Pause / Play"><i class="fas fa-pause"></i></button>
+                    <button type="button" id="swNextBtn" title="Next Screen"><i class="fas fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                <div class="sw-screen-viewport" id="swViewport" onclick="openSwCurrent()">
+                  <img id="swMainImg" src="projects/smartwallet/01-onboarding.png" alt="SmartWallet App Screen" />
+                  <div class="sw-glass-sheen"></div>
+                  <div class="sw-expand-hint"><i class="fas fa-expand-alt"></i> Click to Inspect</div>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <!-- 11-SCREEN INTERACTIVE 3D THUMBNAIL DECK -->
+          <div class="sw-thumb-strip" id="swThumbStrip">
+            <button type="button" class="sw-thumb active" data-sw="0"><img src="projects/smartwallet/01-onboarding.png" alt="Onboarding"/><span>01 Onboarding</span></button>
+            <button type="button" class="sw-thumb" data-sw="1"><img src="projects/smartwallet/02-login.png" alt="Login"/><span>02 Login</span></button>
+            <button type="button" class="sw-thumb" data-sw="2"><img src="projects/smartwallet/03-dashboard.jpg" alt="Dashboard"/><span>03 Dashboard</span></button>
+            <button type="button" class="sw-thumb" data-sw="3"><img src="projects/smartwallet/04-transactions.png" alt="Transactions"/><span>04 History</span></button>
+            <button type="button" class="sw-thumb" data-sw="4"><img src="projects/smartwallet/05-budget.jpg" alt="Budget"/><span>05 Budgets</span></button>
+            <button type="button" class="sw-thumb" data-sw="5"><img src="projects/smartwallet/06-analytics.jpg" alt="Analytics"/><span>06 Analytics</span></button>
+            <button type="button" class="sw-thumb" data-sw="6"><img src="projects/smartwallet/07-marketing-admin.png" alt="Marketing"/><span>07 Marketing</span></button>
+            <button type="button" class="sw-thumb" data-sw="7"><img src="projects/smartwallet/08-campaigns.png" alt="Campaigns"/><span>08 Campaigns</span></button>
+            <button type="button" class="sw-thumb" data-sw="8"><img src="projects/smartwallet/09-sostac.png" alt="SOSTAC"/><span>09 SOSTAC®</span></button>
+            <button type="button" class="sw-thumb" data-sw="9"><img src="projects/smartwallet/10-landing.png" alt="Landing"/><span>10 Landing</span></button>
+            <button type="button" class="sw-thumb" data-sw="10"><img src="projects/smartwallet/11-security-lab.png" alt="Security"/><span>11 Security</span></button>
           </div>
         </div>
 
@@ -747,7 +787,11 @@
   <div class="cert-modal" id="certModal" onclick="closeCert(event)">
     <div class="cert-modal-box">
       <button class="cert-close" onclick="closeCertBtn()"><i class="fas fa-times"></i></button>
-      <img id="certModalImg" src="" alt="Certificate" />
+      <div class="modal-gallery-nav" id="swModalNav">
+        <button type="button" class="modal-nav-btn" onclick="stepSwModal(-1)" aria-label="Previous Screen"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="modal-nav-btn" onclick="stepSwModal(1)" aria-label="Next Screen"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <img id="certModalImg" src="" alt="Preview" />
       <div class="cert-modal-info">
         <h3 id="certModalTitle"></h3>
         <p id="certModalOrg"></p>
