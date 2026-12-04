@@ -217,7 +217,7 @@ function followCursor() {
 }
 followCursor();
 
-document.querySelectorAll('a,button,.cert-card,.sk-block,.soft-pill,.btn-mag,.social-link,.proj-link-btn,.edu-campus-card,.school-thumb,.exp-cert-vault,.sw-thumb,.sw-screen-viewport,.sp-thumb,.sp-slot').forEach(el => {
+document.querySelectorAll('a,button,.cert-card,.sk-block,.soft-pill,.btn-mag,.social-link,.proj-link-btn,.edu-campus-card,.school-thumb,.exp-cert-vault,.sw-thumb,.sw-screen-viewport').forEach(el => {
   el.addEventListener('mouseenter', () => follower.classList.add('big'));
   el.addEventListener('mouseleave', () => follower.classList.remove('big'));
 });
@@ -567,7 +567,10 @@ if (swStage && swDevice3d) {
   }, 3200);
 }
 
+let activeGalleryMode = 'sw';
+
 function openSwGallery(idx) {
+  activeGalleryMode = 'sw';
   swModalIdx = (idx + SW_SCREENS.length) % SW_SCREENS.length;
   const item = SW_SCREENS[swModalIdx];
   const nav = document.getElementById('swModalNav');
@@ -580,38 +583,52 @@ function openSwGallery(idx) {
   document.body.style.overflow = 'hidden';
 }
 function openSwCurrent() { openSwGallery(swIndex); }
-function stepSwModal(dir) { openSwGallery(swModalIdx + dir); }
 
-/* ===== SMART PARKING 3D INTERACTIVE SHOWCASE ENGINE ===== */
-const SP_LABELS = [
-  '01/04 • Driver Login (JSP Session)',
-  '02/04 • Live Slot Map (Click Slots!)',
-  '03/04 • Reservation Receipt',
-  '04/04 • Admin Control Panel'
+/* ===== SMART PARKING 3D WEB APP SHOWCASE (PARKMATE) ===== */
+const SP_SCREENS = [
+  { src: 'projects/smartparking/01-parking-lot.jpg', url: 'parkmate.app/facility', title: 'Smart Parking Facility Overview', desc: 'Smart City Parking Lot & Automated Vehicle Bay Infrastructure' },
+  { src: 'projects/smartparking/02-hero-iot.jpg', url: 'parkmate.app/home', title: 'ParkMate — Live IoT Parking Network', desc: 'Park Faster. Zero Guesswork. Pre-book with Real-Time Ultrasonic Telemetry' },
+  { src: 'projects/smartparking/03-driver-console.jpg', url: 'parkmate.app/driver/console', title: 'ParkMate — Driver Console', desc: 'Active Stall Hold (G-05), Pass Code (RES-2026-11851) & Trip Metrics' },
+  { src: 'projects/smartparking/04-live-bays.jpg', url: 'parkmate.app/bays', title: 'ParkMate — Featured Available Bays', desc: 'Real-Time Ultrasonic Sensor Status with Instant Reserve Actions (F1-01 to F2-01)' },
+  { src: 'projects/smartparking/05-telemetry.jpg', url: 'parkmate.app/telemetry', title: 'Unified Multi-Floor Bay Monitoring', desc: 'Color-Coded Bay Indicators across Ground, 1st, 2nd & VIP Floors' },
+  { src: 'projects/smartparking/06-reservations.jpg', url: 'parksmart.admin/bookings', title: 'ParkSmart Admin — Recent Reservations', desc: 'Live Reservation Table with Pass Codes, Vehicle Plates & Check-In Actions' },
+  { src: 'projects/smartparking/07-admin-login.jpg', url: 'parksmart.admin/login', title: 'ParkSmart Admin Console — Auth', desc: 'Privileged Operator Login & Multi-Bay Facility Command Preview' },
+  { src: 'projects/smartparking/08-admin-command.jpg', url: 'parksmart.admin/overview', title: 'Facility Operations Command', desc: '22 Monitored Bays, Real-Time Utilization Donut & Quick Dispatch' },
+  { src: 'projects/smartparking/09-manage-bays.jpg', url: 'parksmart.admin/bays', title: 'Manage Facility Parking Bays', desc: 'Filter by Floor, Vehicle Type & Bay Status with Live Telemetry Overrides' },
+  { src: 'projects/smartparking/10-add-bay.jpg', url: 'parksmart.admin/bays/new', title: 'Register New Parking Bay', desc: 'Add Stalls by Wing, Floor Level, Vehicle Class & Sensor Specs' },
+  { src: 'projects/smartparking/11-drivers.png', url: 'parksmart.admin/drivers', title: 'Registered Facility Drivers Directory', desc: 'Enrolled Drivers, Vehicle Plates (Car, EV, Bike) & Contact Info' }
 ];
+
 let spIndex = 1;
+let spModalIdx = 1;
 let spAuto = true;
 let spHover = false;
 
 const spStage = document.getElementById('spStage');
 const spDevice3d = document.getElementById('spDevice3d');
+const spMainImg = document.getElementById('spMainImg');
+const spViewport = document.getElementById('spViewport');
 const spScreenLabel = document.getElementById('spScreenLabel');
-const spViews = document.querySelectorAll('.sp-view');
-const spThumbs = document.querySelectorAll('.sp-thumb');
+const spThumbs = document.querySelectorAll('.sp-t');
 const spPrevBtn = document.getElementById('spPrevBtn');
 const spNextBtn = document.getElementById('spNextBtn');
 const spPlayBtn = document.getElementById('spPlayBtn');
 
-function setSpView(idx) {
-  spIndex = (idx + SP_LABELS.length) % SP_LABELS.length;
-  if (spScreenLabel) spScreenLabel.textContent = SP_LABELS[spIndex];
-  spViews.forEach(v => v.classList.toggle('active', parseInt(v.dataset.spview, 10) === spIndex));
+function setSpScreen(idx) {
+  spIndex = (idx + SP_SCREENS.length) % SP_SCREENS.length;
+  const item = SP_SCREENS[spIndex];
+  if (spViewport) spViewport.classList.add('sw-animating');
+  setTimeout(() => {
+    if (spMainImg) spMainImg.src = item.src;
+    if (spScreenLabel) spScreenLabel.textContent = item.url;
+    if (spViewport) spViewport.classList.remove('sw-animating');
+  }, 160);
   spThumbs.forEach(t => t.classList.toggle('active', parseInt(t.dataset.sp, 10) === spIndex));
 }
 
-spThumbs.forEach(t => t.addEventListener('click', () => setSpView(parseInt(t.dataset.sp, 10))));
-if (spPrevBtn) spPrevBtn.addEventListener('click', e => { e.stopPropagation(); setSpView(spIndex - 1); });
-if (spNextBtn) spNextBtn.addEventListener('click', e => { e.stopPropagation(); setSpView(spIndex + 1); });
+spThumbs.forEach(t => t.addEventListener('click', () => setSpScreen(parseInt(t.dataset.sp, 10))));
+if (spPrevBtn) spPrevBtn.addEventListener('click', e => { e.stopPropagation(); setSpScreen(spIndex - 1); });
+if (spNextBtn) spNextBtn.addEventListener('click', e => { e.stopPropagation(); setSpScreen(spIndex + 1); });
 if (spPlayBtn) {
   spPlayBtn.addEventListener('click', e => {
     e.stopPropagation();
@@ -620,56 +637,40 @@ if (spPlayBtn) {
   });
 }
 
-// Interactive clickable parking slots inside the 3D device
-function refreshParkingStats() {
-  const slots = document.querySelectorAll('#spSlotGrid .sp-slot');
-  let free = 0, busy = 0;
-  slots.forEach(s => {
-    if (s.classList.contains('free')) free++;
-    else busy++;
-  });
-  const liveCount = document.getElementById('spLiveCount');
-  const admFree = document.getElementById('spAdminFree');
-  const admBusy = document.getElementById('spAdminBusy');
-  const admFill = document.getElementById('spAdminFill');
-  if (liveCount) liveCount.textContent = `Free: ${free} • Booked: ${busy}`;
-  if (admFree) admFree.textContent = free;
-  if (admBusy) admBusy.textContent = busy;
-  if (admFill && slots.length) admFill.style.width = `${Math.round((busy / slots.length) * 100)}%`;
-}
-
-document.querySelectorAll('#spSlotGrid .sp-slot').forEach(slot => {
-  slot.addEventListener('click', () => {
-    if (slot.classList.contains('busy')) return;
-    const id = slot.dataset.slot;
-    if (slot.classList.contains('free')) {
-      slot.classList.remove('free');
-      slot.classList.add('mine');
-      slot.innerHTML = `<span>${id}</span><i class="fas fa-check-circle"></i><small>Reserved</small>`;
-    } else if (slot.classList.contains('mine')) {
-      slot.classList.remove('mine');
-      slot.classList.add('free');
-      slot.innerHTML = `<span>${id}</span><i class="fas fa-parking"></i><small>Free</small>`;
-    }
-    refreshParkingStats();
-  });
-});
-
 if (spStage && spDevice3d) {
   spStage.addEventListener('mouseenter', () => { spHover = true; });
   spStage.addEventListener('mouseleave', () => {
     spHover = false;
-    spDevice3d.style.transform = 'rotateY(-9deg) rotateX(4deg)';
+    spDevice3d.style.transform = 'rotateY(9deg) rotateX(4deg)';
   });
   spStage.addEventListener('mousemove', e => {
     const r = spStage.getBoundingClientRect();
     const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
     const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    spDevice3d.style.transform = `rotateY(${(-6 + nx * 12).toFixed(2)}deg) rotateX(${(2 - ny * 10).toFixed(2)}deg) scale(1.02)`;
+    spDevice3d.style.transform = `rotateY(${(6 + nx * 12).toFixed(2)}deg) rotateX(${(2 - ny * 10).toFixed(2)}deg) scale(1.02)`;
   });
   setInterval(() => {
-    if (spAuto && !spHover) setSpView(spIndex + 1);
-  }, 4200);
+    if (spAuto && !spHover) setSpScreen(spIndex + 1);
+  }, 3400);
+}
+
+function openSpGallery(idx) {
+  activeGalleryMode = 'sp';
+  spModalIdx = (idx + SP_SCREENS.length) % SP_SCREENS.length;
+  const item = SP_SCREENS[spModalIdx];
+  const nav = document.getElementById('swModalNav');
+  if (nav) nav.classList.add('active');
+  document.getElementById('certModalImg').src = item.src;
+  document.getElementById('certModalTitle').textContent = item.title;
+  document.getElementById('certModalOrg').textContent = item.desc;
+  document.getElementById('certModalDate').textContent = `ParkMate Web App Screen ${spModalIdx + 1} of ${SP_SCREENS.length}`;
+  document.getElementById('certModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function openSpCurrent() { openSpGallery(spIndex); }
+function stepSwModal(dir) {
+  if (activeGalleryMode === 'sp') openSpGallery(spModalIdx + dir);
+  else openSwGallery(swModalIdx + dir);
 }
 
 /* ===== CV PREVIEW MODAL ===== */
