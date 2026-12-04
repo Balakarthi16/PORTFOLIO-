@@ -472,24 +472,115 @@
           </div>
         </div>
 
-        <div class="proj-item reveal-up" data-index="02">
+        <div class="proj-item proj-featured reveal-up" data-index="02">
           <div class="proj-num">02</div>
           <div class="proj-content">
             <div class="proj-top">
-              <div class="proj-icon-wrap"><i class="fas fa-parking"></i></div>
+              <div class="proj-title-badges">
+                <div class="proj-icon-wrap"><i class="fas fa-parking"></i></div>
+                <span class="proj-app-pill sp-pill"><i class="fas fa-car"></i> Full Stack Web App</span>
+              </div>
               <div class="proj-links-top">
-                <a href="#" class="proj-link-btn" data-magnetic><i class="fab fa-github"></i></a>
-                <a href="#" class="proj-link-btn" data-magnetic><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/Balakarthi16" target="_blank" class="proj-link-btn" data-magnetic title="GitHub"><i class="fab fa-github"></i></a>
+                <button type="button" class="proj-link-btn" onclick="setSpView(1)" data-magnetic title="Interactive Slot Map"><i class="fas fa-th"></i></button>
               </div>
             </div>
-            <h3>Smart Parking System</h3>
-            <p>Web-based parking reservation platform with driver login, real-time slot availability, reservations, and full admin management dashboard.</p>
-            <div class="proj-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Java</span><span>JSP</span><span>MySQL</span></div>
+            <h3>Smart Parking System <span class="proj-sub">(Full Stack)</span></h3>
+            <p>Web-based parking reservation platform with driver authentication, real-time slot availability map, instant slot booking, and a full admin management dashboard built with <strong>Java, JSP, Servlet, JDBC &amp; MySQL</strong>.</p>
+            <div class="proj-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Java</span><span>JSP</span><span>Servlet</span><span>JDBC</span><span>MySQL</span></div>
           </div>
-          <div class="proj-preview">
-            <div class="proj-preview-inner">
-              <i class="fas fa-parking"></i>
+
+          <!-- 3D INTERACTIVE SMART PARKING DEVICE SHOWCASE -->
+          <div class="sw-stage" id="spStage">
+            <div class="sw-device-3d" id="spDevice3d">
+              <div class="sw-float-chip chip-1"><i class="fab fa-java"></i> Java • JSP • JDBC</div>
+              <div class="sw-float-chip chip-2"><i class="fas fa-database"></i> MySQL Live Slots</div>
+
+              <div class="sw-device-frame sp-frame">
+                <div class="sw-device-bar">
+                  <div class="sw-dots"><span></span><span></span><span></span></div>
+                  <div class="sw-screen-label" id="spScreenLabel">02/04 • Live Slot Map (Click Slots!)</div>
+                  <div class="sw-device-controls">
+                    <button type="button" id="spPrevBtn" title="Previous View"><i class="fas fa-chevron-left"></i></button>
+                    <button type="button" id="spPlayBtn" title="Pause / Play"><i class="fas fa-pause"></i></button>
+                    <button type="button" id="spNextBtn" title="Next View"><i class="fas fa-chevron-right"></i></button>
+                  </div>
+                </div>
+
+                <!-- LIVE INTERACTIVE SMART PARKING UI -->
+                <div class="sp-viewport" id="spViewport">
+                  <div class="sp-topbar">
+                    <span class="sp-brand"><i class="fas fa-parking"></i> SmartPark</span>
+                    <span class="sp-live-count" id="spLiveCount">Free: 5 • Booked: 3</span>
+                  </div>
+
+                  <!-- View 0: Driver Login -->
+                  <div class="sp-view" data-spview="0">
+                    <div class="sp-login-card">
+                      <i class="fas fa-id-card sp-login-ico"></i>
+                      <h4>Driver Portal Login</h4>
+                      <div class="sp-input-sim"><i class="fas fa-user"></i> balakarthick@driver.in</div>
+                      <div class="sp-input-sim"><i class="fas fa-lock"></i> ••••••••</div>
+                      <button type="button" class="sp-sim-btn" onclick="setSpView(1)">Enter Live Parking Map →</button>
+                    </div>
+                  </div>
+
+                  <!-- View 1: Live Interactive Slot Map -->
+                  <div class="sp-view active" data-spview="1">
+                    <div class="sp-slot-grid" id="spSlotGrid">
+                      <button type="button" class="sp-slot free" data-slot="A1"><span>A1</span><i class="fas fa-parking"></i><small>Free</small></button>
+                      <button type="button" class="sp-slot busy" data-slot="A2"><span>A2</span><i class="fas fa-car-side"></i><small>Occupied</small></button>
+                      <button type="button" class="sp-slot free" data-slot="A3"><span>A3</span><i class="fas fa-parking"></i><small>Free</small></button>
+                      <button type="button" class="sp-slot mine" data-slot="A4"><span>A4</span><i class="fas fa-check-circle"></i><small>Reserved</small></button>
+                      <button type="button" class="sp-slot busy" data-slot="B1"><span>B1</span><i class="fas fa-car-side"></i><small>Occupied</small></button>
+                      <button type="button" class="sp-slot free" data-slot="B2"><span>B2</span><i class="fas fa-parking"></i><small>Free</small></button>
+                      <button type="button" class="sp-slot free" data-slot="B3"><span>B3</span><i class="fas fa-parking"></i><small>Free</small></button>
+                      <button type="button" class="sp-slot free" data-slot="B4"><span>B4</span><i class="fas fa-parking"></i><small>Free</small></button>
+                    </div>
+                    <div class="sp-legend">
+                      <span><i class="leg-dot free"></i> Available (Click to Book)</span>
+                      <span><i class="leg-dot mine"></i> Your Slot</span>
+                      <span><i class="leg-dot busy"></i> Occupied</span>
+                    </div>
+                  </div>
+
+                  <!-- View 2: Reservations -->
+                  <div class="sp-view" data-spview="2">
+                    <div class="sp-res-list" id="spResList">
+                      <div class="sp-res-row">
+                        <div><strong>Slot A4 • Zone A</strong><small>Booked via JDBC • Active</small></div>
+                        <span class="sp-res-tag">Confirmed</span>
+                      </div>
+                      <div class="sp-res-row">
+                        <div><strong>Vehicle: TN-76-BK-2026</strong><small>Duration: 2 Hrs • Gate 01</small></div>
+                        <span class="sp-res-tag gold">Checked In</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- View 3: Admin Dashboard -->
+                  <div class="sp-view" data-spview="3">
+                    <div class="sp-admin-grid">
+                      <div class="sp-kpi"><strong id="spAdminTotal">8</strong><small>Total Slots</small></div>
+                      <div class="sp-kpi green"><strong id="spAdminFree">5</strong><small>Available</small></div>
+                      <div class="sp-kpi red"><strong id="spAdminBusy">3</strong><small>Booked</small></div>
+                    </div>
+                    <div class="sp-admin-bar-wrap">
+                      <span>Occupancy Rate</span>
+                      <div class="sp-admin-bar"><div class="sp-admin-fill" id="spAdminFill" style="width:38%"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <!-- 4-MODULE INTERACTIVE 3D FEATURE DECK -->
+          <div class="sp-thumb-strip" id="spThumbStrip">
+            <button type="button" class="sp-thumb" data-sp="0"><i class="fas fa-sign-in-alt"></i><div><strong>01 Driver Login</strong><small>Session Auth</small></div></button>
+            <button type="button" class="sp-thumb active" data-sp="1"><i class="fas fa-th-large"></i><div><strong>02 Live Slot Map</strong><small>Click to Book</small></div></button>
+            <button type="button" class="sp-thumb" data-sp="2"><i class="fas fa-ticket-alt"></i><div><strong>03 Reservations</strong><small>Instant Receipt</small></div></button>
+            <button type="button" class="sp-thumb" data-sp="3"><i class="fas fa-user-shield"></i><div><strong>04 Admin Panel</strong><small>MySQL Control</small></div></button>
           </div>
         </div>
 
