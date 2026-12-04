@@ -977,8 +977,8 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
 .cert-3d-stage {
   position: relative;
   width: 100%;
-  height: 600px;
-  perspective: 1750px;
+  height: 510px;
+  perspective: 1950px;
   perspective-origin: 50% 24%;
   overflow: hidden;
   user-select: none;
@@ -1025,10 +1025,10 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
   position: absolute;
   left: 50%;
   top: 41%;
-  width: 268px;
-  height: 324px;
-  margin-left: -134px;
-  margin-top: -162px;
+  width: 226px;
+  height: 276px;
+  margin-left: -113px;
+  margin-top: -138px;
   transform-style: preserve-3d;
   will-change: transform;
   z-index: 2;
@@ -1036,8 +1036,8 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
 
 .cylinder-item {
   position: absolute;
-  width: 268px;
-  height: 324px;
+  width: 226px;
+  height: 276px;
   left: 0;
   top: 0;
   transform-style: preserve-3d;
@@ -1069,7 +1069,7 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
 .cyl-img-wrap {
   position: relative;
   width: 100%;
-  height: 162px;
+  height: 134px;
   overflow: hidden;
   background: #ffffff;
 }
@@ -1112,7 +1112,7 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
 }
 
 .cyl-body {
-  padding: 18px 20px;
+  padding: 13px 15px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1121,17 +1121,17 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
 }
 
 .cyl-body h4 {
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  margin: 6px 0 4px;
-  line-height: 1.35;
+  margin: 4px 0 3px;
+  line-height: 1.3;
   color: #ffffff;
 }
 
 .cyl-body p {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--text2);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1300,10 +1300,10 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
   .edu-left .edu-node,.edu-right .edu-node{left:0;right:auto}
   .edu-left .edu-card::before,.edu-right .edu-card::before{left:-24px;right:auto;width:24px;background:linear-gradient(90deg, rgba(230,57,70,0.6), transparent)}
   .edu-card{padding:24px}
-  .cert-3d-stage{height:490px;perspective:1000px;}
-  .cert-cylinder{width:240px;height:340px;margin-left:-120px;margin-top:-170px;}
-  .cylinder-item{width:240px;height:340px;}
-  .cyl-img-wrap{height:160px;}
+  .cert-3d-stage{height:430px;perspective:1350px;}
+  .cert-cylinder{width:196px;height:248px;margin-left:-98px;margin-top:-124px;}
+  .cylinder-item{width:196px;height:248px;}
+  .cyl-img-wrap{height:118px;}
   .form-row{grid-template-columns:1fr}
   .exp-card{flex-direction:column;gap:22px;padding:24px}
   .exp-cert-vault{width:100%;transform:none}
@@ -1313,10 +1313,10 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
 @media(max-width:480px){
   .section-heading{font-size:clamp(1.8rem,7vw,2.4rem)}
   .skills-grid{grid-template-columns:repeat(2,1fr)}
-  .cert-3d-stage{height:440px;perspective:850px;}
-  .cert-cylinder{width:210px;height:310px;margin-left:-105px;margin-top:-155px;}
-  .cylinder-item{width:210px;height:310px;}
-  .cyl-img-wrap{height:140px;}
+  .cert-3d-stage{height:385px;perspective:1150px;}
+  .cert-cylinder{width:176px;height:226px;margin-left:-88px;margin-top:-113px;}
+  .cylinder-item{width:176px;height:226px;}
+  .cyl-img-wrap{height:105px;}
   .hero-actions{flex-direction:column}
   .btn-mag{width:100%;justify-content:center}
   .hero-3d-card{width:155px;height:190px}

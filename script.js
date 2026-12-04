@@ -515,10 +515,10 @@ if (stage && cylinder && items.length > 0) {
   let isHovered = false;
 
   function getRadius() {
-    if (window.innerWidth < 480) return 320;
-    if (window.innerWidth < 768) return 400;
-    if (window.innerWidth < 1200) return 490;
-    return 545;
+    if (window.innerWidth < 480) return 275;
+    if (window.innerWidth < 768) return 340;
+    if (window.innerWidth < 1200) return 420;
+    return 470;
   }
 
   function arrangeItems() {
