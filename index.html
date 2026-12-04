@@ -127,7 +127,7 @@
     <div class="hero-stats">
       <div class="h-stat"><span class="h-num" data-count="7.2">0</span><span>CGPA</span></div>
       <div class="h-stat-sep"></div>
-      <div class="h-stat"><span class="h-num" data-count="2">0</span><span>Projects</span></div>
+      <div class="h-stat"><span class="h-num" data-count="3">0</span><span>Projects</span></div>
       <div class="h-stat-sep"></div>
       <div class="h-stat"><span class="h-num" data-count="12">0</span><span>Certificates</span></div>
     </div>
@@ -157,7 +157,7 @@
               </div>
               <div class="about-stats-row">
                 <div class="a-stat"><strong class="count-num" data-count="7.2">0</strong><small>CGPA</small></div>
-                <div class="a-stat"><strong class="count-num" data-count="2">0</strong><small>Projects</small></div>
+                <div class="a-stat"><strong class="count-num" data-count="3">0</strong><small>Projects</small></div>
                 <div class="a-stat"><strong class="count-num" data-count="12">0</strong><small>Certs</small></div>
               </div>
             </div>
@@ -420,7 +420,7 @@
                 <span class="proj-app-pill"><i class="fas fa-sparkles"></i> Mobile App + Marketing Suite</span>
               </div>
               <div class="proj-links-top">
-                <a href="https://github.com/Balakarthi16" target="_blank" class="proj-link-btn" data-magnetic title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://github.com/Balakarthi16/Smartwallet" target="_blank" class="proj-link-btn" data-magnetic title="GitHub Repo: Smartwallet"><i class="fab fa-github"></i></a>
                 <button type="button" class="proj-link-btn" onclick="openSwGallery(0)" data-magnetic title="View All 11 Screens"><i class="fas fa-images"></i></button>
               </div>
             </div>
@@ -481,7 +481,7 @@
                 <span class="proj-app-pill sp-pill"><i class="fas fa-globe"></i> Full Stack Web App • IoT</span>
               </div>
               <div class="proj-links-top">
-                <a href="https://github.com/Balakarthi16" target="_blank" class="proj-link-btn" data-magnetic title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://github.com/Balakarthi16/SmartParkingSystem" target="_blank" class="proj-link-btn" data-magnetic title="GitHub Repo: SmartParkingSystem"><i class="fab fa-github"></i></a>
                 <button type="button" class="proj-link-btn" onclick="openSpGallery(1)" data-magnetic title="View All 11 Web Screens"><i class="fas fa-images"></i></button>
               </div>
             </div>
@@ -541,6 +541,102 @@
           </div>
         </div>
 
+        <div class="proj-item proj-featured reveal-up" data-index="03">
+          <div class="proj-num">03</div>
+          <div class="proj-content">
+            <div class="proj-top">
+              <div class="proj-title-badges">
+                <div class="proj-icon-wrap iot-icon"><i class="fas fa-microchip"></i></div>
+                <span class="proj-app-pill iot-pill"><i class="fas fa-bolt"></i> GitHub Hardware Lab • C++</span>
+              </div>
+              <div class="proj-links-top">
+                <a href="https://github.com/Balakarthi16/Blink" target="_blank" class="proj-link-btn" data-magnetic title="GitHub Repo: Blink"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3>IoT &amp; Embedded Lab <span class="proj-sub iot-sub">(Blink &amp; SIG Experiments)</span></h3>
+            <p>Interactive microcontroller firmware suite from <strong>Balakarthi16/Blink</strong> covering 50ms debounced tactile LED switching (<code>sketch.ino</code>), 10-bit Analog-to-Digital sensing on <code>A0</code> (<code>3.ino</code>), and hardware <strong>PWM brightness modulation</strong> on Pin 9 (<code>4.ino</code>).</p>
+            <div class="proj-tech"><span>C++</span><span>Arduino Uno</span><span>ESP32</span><span>ADC (A0)</span><span>PWM (Pin 9)</span><span>GPIO Debounce</span><span>Serial 9600</span></div>
+          </div>
+
+          <!-- UNIQUE 3D HARDWARE CIRCUIT & SERIAL MONITOR BENCH -->
+          <div class="sw-stage" id="iotStage">
+            <div class="sw-device-3d iot-device-3d" id="iotDevice3d">
+              <div class="sw-float-chip iot-chip-1"><i class="fas fa-wave-square"></i> PWM + 10-Bit ADC</div>
+              <div class="sw-float-chip iot-chip-2"><i class="fab fa-github"></i> Balakarthi16/Blink</div>
+
+              <div class="sw-device-frame iot-frame">
+                <div class="sw-device-bar iot-bar">
+                  <div class="sw-dots"><span></span><span></span><span></span></div>
+                  <div class="iot-sketch-tabs" id="iotTabs">
+                    <button type="button" class="iot-mode-btn active" data-iot="0">sketch.ino</button>
+                    <button type="button" class="iot-mode-btn" data-iot="1">3.ino (ADC)</button>
+                    <button type="button" class="iot-mode-btn" data-iot="2">4.ino (PWM)</button>
+                  </div>
+                </div>
+
+                <div class="iot-workbench">
+                  <div class="iot-pcb-visual">
+                    <div class="iot-pin-badge" id="iotPinBadge">GPIO 4 &rarr; GPIO 2</div>
+                    <div class="iot-led-orb on" id="iotLedOrb">
+                      <div class="iot-led-core"></div>
+                    </div>
+                    <div class="iot-hw-control" id="iotHwControl">
+                      <button type="button" class="iot-tactile-btn" id="iotPushBtn">
+                        <span class="iot-cap"></span>
+                        <span>PRESS GPIO 4</span>
+                      </button>
+                    </div>
+                    <div class="iot-telemetry-line" id="iotTelemetry">STATE: HIGH (LED ON) • 50ms DEBOUNCE</div>
+                  </div>
+
+                  <div class="iot-console-pane">
+                    <div class="iot-code-header">
+                      <span id="iotFileTitle"><i class="fas fa-code"></i> Button LED Toggle</span>
+                      <a href="https://github.com/Balakarthi16/Blink" target="_blank" class="iot-repo-link">Source <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <pre class="iot-code-box" id="iotCodeBox"></pre>
+                    <div class="iot-serial-bar">
+                      <span class="iot-serial-dot"></span>
+                      <span>SERIAL @ 9600:</span>
+                      <strong id="iotSerialOut">pinMode(4, INPUT_PULLUP) ready</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== GITHUB OPEN-SOURCE VAULT ===== -->
+      <div class="gh-vault reveal-up" id="githubVault">
+        <div class="gh-vault-header">
+          <div class="gh-profile-pill">
+            <img src="https://github.com/Balakarthi16.png" alt="Balakarthi16 GitHub Avatar" class="gh-avatar" />
+            <div>
+              <div class="gh-handle-row">
+                <h3>@Balakarthi16</h3>
+                <span class="gh-live-badge" id="ghSyncStatus"><span class="gh-live-dot"></span> GitHub Repositories</span>
+              </div>
+              <p>Live open-source code vault synced from GitHub • <strong id="ghRepoCount">10</strong> Public Repos</p>
+            </div>
+          </div>
+          <div class="gh-vault-actions">
+            <div class="gh-filter-bar" id="ghFilterBar">
+              <button type="button" class="gh-filter-btn active" data-filter="all">All</button>
+              <button type="button" class="gh-filter-btn" data-filter="apps">Apps</button>
+              <button type="button" class="gh-filter-btn" data-filter="iot">IoT / C++</button>
+              <button type="button" class="gh-filter-btn" data-filter="web">Web</button>
+            </div>
+            <a href="https://github.com/Balakarthi16?tab=repositories" target="_blank" class="btn-mag btn-ghost-mag gh-follow-btn" data-magnetic>
+              <i class="fab fa-github"></i>
+              <span>Explore GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="gh-repo-grid" id="ghRepoGrid"></div>
       </div>
     </div>
   </section>

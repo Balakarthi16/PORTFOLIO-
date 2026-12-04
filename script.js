@@ -217,9 +217,15 @@ function followCursor() {
 }
 followCursor();
 
-document.querySelectorAll('a,button,.cert-card,.sk-block,.soft-pill,.btn-mag,.social-link,.proj-link-btn,.edu-campus-card,.school-thumb,.exp-cert-vault,.sw-thumb,.sw-screen-viewport').forEach(el => {
+document.querySelectorAll('a,button,.cert-card,.sk-block,.soft-pill,.btn-mag,.social-link,.proj-link-btn,.edu-campus-card,.school-thumb,.exp-cert-vault,.sw-thumb,.sw-screen-viewport,.iot-mode-btn,.iot-tactile-btn,.gh-filter-btn').forEach(el => {
   el.addEventListener('mouseenter', () => follower.classList.add('big'));
   el.addEventListener('mouseleave', () => follower.classList.remove('big'));
+});
+document.addEventListener('mouseover', e => {
+  if (e.target.closest && e.target.closest('.gh-repo-card')) follower.classList.add('big');
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.closest && e.target.closest('.gh-repo-card')) follower.classList.remove('big');
 });
 
 /* ===== SPLIT TEXT ANIMATION ===== */
@@ -672,6 +678,256 @@ function stepSwModal(dir) {
   if (activeGalleryMode === 'sp') openSpGallery(spModalIdx + dir);
   else openSwGallery(swModalIdx + dir);
 }
+
+/* ===== IOT & EMBEDDED HARDWARE LAB (GITHUB: Balakarthi16/Blink) ===== */
+const IOT_SKETCHES = [
+  {
+    name: 'Button LED Toggle',
+    pins: 'GPIO 4 -> GPIO 2',
+    code:
+`const int buttonPin = 4, ledPin = 2;
+int ledState = LOW;
+void loop() {
+  int reading = digitalRead(buttonPin);
+  if ((millis() - lastDebounceTime) > 50) {
+    if (reading == LOW) digitalWrite(ledPin, !ledState);
+  }
+}`
+  },
+  {
+    name: 'Experiment 3: Analog Read (ADC)',
+    pins: 'POT A0 -> 10-BIT ADC',
+    code:
+`const uint8_t ANALOG_PIN = A0;
+void setup() { Serial.begin(9600); }
+void loop() {
+  int raw = analogRead(ANALOG_PIN);
+  float volts = raw * (5.0 / 1023.0);
+  Serial.println(volts);
+}`
+  },
+  {
+    name: 'Experiment 4: PWM Fade',
+    pins: 'PWM PIN 9 (~0-255)',
+    code:
+`const uint8_t LED_PIN = 9;
+int brightness = 0, fadeAmount = 5;
+void loop() {
+  analogWrite(LED_PIN, brightness);
+  brightness += fadeAmount;
+  if (brightness <= 0 || brightness >= 255)
+    fadeAmount = -fadeAmount;
+  delay(30);
+}`
+  }
+];
+
+const iotStage = document.getElementById('iotStage');
+const iotDevice3d = document.getElementById('iotDevice3d');
+const iotTabs = document.querySelectorAll('.iot-mode-btn');
+const iotPinBadge = document.getElementById('iotPinBadge');
+const iotLedOrb = document.getElementById('iotLedOrb');
+const iotHwControl = document.getElementById('iotHwControl');
+const iotTelemetry = document.getElementById('iotTelemetry');
+const iotFileTitle = document.getElementById('iotFileTitle');
+const iotCodeBox = document.getElementById('iotCodeBox');
+const iotSerialOut = document.getElementById('iotSerialOut');
+
+let iotMode = 0;
+let iotLedOn = true;
+let iotAdcRaw = 640;
+let iotPwmVal = 120;
+let iotPwmDir = 8;
+let iotPwmTimer = null;
+
+function updateIotLedGlow(brightness) {
+  if (!iotLedOrb) return;
+  const pct = Math.max(0, Math.min(1, brightness));
+  const core = iotLedOrb.querySelector('.iot-led-core');
+  if (pct <= 0.03) {
+    iotLedOrb.classList.remove('on');
+    iotLedOrb.style.boxShadow = 'none';
+    if (core) core.style.background = '#3b311d';
+  } else {
+    iotLedOrb.classList.add('on');
+    iotLedOrb.style.boxShadow = `0 0 ${Math.round(28 * pct)}px rgba(255,183,3,${(0.7 * pct).toFixed(2)}), 0 0 ${Math.round(55 * pct)}px rgba(255,107,53,${(0.4 * pct).toFixed(2)})`;
+    if (core) {
+      core.style.background = `radial-gradient(circle, rgba(255,248,214,${pct}) 0%, rgba(255,183,3,${pct}) 60%, rgba(255,107,53,${pct}) 100%)`;
+    }
+  }
+}
+
+function setIotMode(idx) {
+  iotMode = idx;
+  if (iotPwmTimer) { clearInterval(iotPwmTimer); iotPwmTimer = null; }
+  iotTabs.forEach(b => b.classList.toggle('active', parseInt(b.dataset.iot, 10) === idx));
+  const sk = IOT_SKETCHES[idx];
+  if (iotPinBadge) iotPinBadge.textContent = sk.pins;
+  if (iotFileTitle) iotFileTitle.innerHTML = `<i class="fas fa-code"></i> ${sk.name}`;
+  if (iotCodeBox) iotCodeBox.textContent = sk.code;
+
+  if (idx === 0) {
+    iotHwControl.innerHTML = '<button type="button" class="iot-tactile-btn" id="iotPushBtn"><span class="iot-cap"></span><span>PRESS GPIO 4</span></button>';
+    const btn = document.getElementById('iotPushBtn');
+    const renderBtn = () => {
+      updateIotLedGlow(iotLedOn ? 1 : 0);
+      iotTelemetry.textContent = `STATE: ${iotLedOn ? 'HIGH (LED ON)' : 'LOW (LED OFF)'} • 50ms DEBOUNCE`;
+      iotSerialOut.textContent = `digitalWrite(2, ${iotLedOn ? 'HIGH' : 'LOW'})`;
+    };
+    renderBtn();
+    btn.addEventListener('click', () => { iotLedOn = !iotLedOn; renderBtn(); });
+  } else if (idx === 1) {
+    iotHwControl.innerHTML = `<span class="iot-slider-label" id="iotAdcLbl">POT A0: ${iotAdcRaw} / 1023</span><input type="range" class="iot-slider" id="iotAdcSlider" min="0" max="1023" value="${iotAdcRaw}" />`;
+    const slider = document.getElementById('iotAdcSlider');
+    const lbl = document.getElementById('iotAdcLbl');
+    const renderAdc = () => {
+      const v = (iotAdcRaw * 5 / 1023).toFixed(2);
+      lbl.textContent = `POT A0: ${iotAdcRaw} / 1023`;
+      updateIotLedGlow(iotAdcRaw / 1023);
+      iotTelemetry.textContent = `VOLTAGE: ${v}V • ADC CHANNEL A0`;
+      iotSerialOut.textContent = `ADC=${iotAdcRaw} | Volt=${v}V`;
+    };
+    renderAdc();
+    slider.addEventListener('input', e => { iotAdcRaw = parseInt(e.target.value, 10); renderAdc(); });
+  } else {
+    iotHwControl.innerHTML = `<span class="iot-slider-label" id="iotPwmLbl">DUTY: ${Math.round(iotPwmVal * 100 / 255)}%</span><input type="range" class="iot-slider" id="iotPwmSlider" min="0" max="255" value="${iotPwmVal}" />`;
+    const slider = document.getElementById('iotPwmSlider');
+    const lbl = document.getElementById('iotPwmLbl');
+    const renderPwm = () => {
+      const pct = Math.round(iotPwmVal * 100 / 255);
+      lbl.textContent = `DUTY: ${pct}% (${iotPwmVal}/255)`;
+      slider.value = iotPwmVal;
+      updateIotLedGlow(iotPwmVal / 255);
+      iotTelemetry.textContent = `analogWrite(9, ${iotPwmVal}) • FADE LOOP`;
+      iotSerialOut.textContent = `PWM Pin 9 duty=${iotPwmVal}/255 (${pct}%)`;
+    };
+    renderPwm();
+    slider.addEventListener('input', e => { iotPwmVal = parseInt(e.target.value, 10); renderPwm(); });
+    iotPwmTimer = setInterval(() => {
+      iotPwmVal += iotPwmDir;
+      if (iotPwmVal >= 255) { iotPwmVal = 255; iotPwmDir = -10; }
+      else if (iotPwmVal <= 15) { iotPwmVal = 15; iotPwmDir = 10; }
+      renderPwm();
+    }, 90);
+  }
+}
+
+iotTabs.forEach(btn => btn.addEventListener('click', () => setIotMode(parseInt(btn.dataset.iot, 10))));
+if (iotCodeBox) setIotMode(0);
+
+if (iotStage && iotDevice3d) {
+  iotStage.addEventListener('mouseleave', () => {
+    iotDevice3d.style.transform = 'rotateY(-8deg) rotateX(3deg)';
+  });
+  iotStage.addEventListener('mousemove', e => {
+    const r = iotStage.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    iotDevice3d.style.transform = `rotateY(${(-6 + nx * 10).toFixed(2)}deg) rotateX(${(2 - ny * 8).toFixed(2)}deg) scale(1.015)`;
+  });
+}
+
+/* ===== GITHUB OPEN-SOURCE VAULT (LIVE SYNC) ===== */
+const GH_LANG_COLORS = {
+  Dart: '#00B4AB',
+  Java: '#f89820',
+  'C++': '#f34b7d',
+  CSS: '#663399',
+  HTML: '#e34c26',
+  JavaScript: '#f7df1e'
+};
+
+const GH_FALLBACK_REPOS = [
+  { name: 'Smartwallet', language: 'Dart', cat: 'apps', tag: 'Mobile App', desc: 'Flutter personal finance app with AES-256-GCM vault, expense analytics & PR Smith SOSTAC® digital marketing suite.', url: 'https://github.com/Balakarthi16/Smartwallet', stars: 0, forks: 0 },
+  { name: 'SmartParkingSystem', language: 'Java', cat: 'apps', tag: 'Full Stack IoT', desc: 'Enterprise smart parking reservation web platform (JSP, Servlet, JDBC, MySQL) with live bay telemetry & admin console.', url: 'https://github.com/Balakarthi16/SmartParkingSystem', stars: 0, forks: 0 },
+  { name: 'Blink', language: 'C++', cat: 'iot', tag: 'IoT Hardware', desc: 'Arduino & ESP32 firmware suite covering debounced GPIO button control, 10-bit ADC analog sensing & PWM LED dimming.', url: 'https://github.com/Balakarthi16/Blink', stars: 0, forks: 0 },
+  { name: 'PORTFOLIO-', language: 'CSS', cat: 'web', tag: '3D Web UI', desc: 'Personal developer portfolio featuring 3D interactive project showcases, certificate reel, live theme switcher & GitHub sync.', url: 'https://github.com/Balakarthi16/PORTFOLIO-', stars: 0, forks: 0 },
+  { name: 'ButtoncontrolLed', language: 'C++', cat: 'iot', tag: 'GPIO Control', desc: 'Microcontroller digital input pull-up experiment for hardware switch-driven LED toggling on Arduino/ESP boards.', url: 'https://github.com/Balakarthi16/ButtoncontrolLed', stars: 0, forks: 0 },
+  { name: 'PWM', language: 'C++', cat: 'iot', tag: 'Signal Modulation', desc: 'Pulse Width Modulation hardware control workspace demonstrating analogWrite() brightness duty-cycle stepping.', url: 'https://github.com/Balakarthi16/PWM', stars: 0, forks: 0 },
+  { name: 'analog-', language: 'C++', cat: 'iot', tag: 'ADC Lab', desc: 'Analog-to-Digital Converter sensor interfacing experiment reading variable voltage over microcontroller analog pins.', url: 'https://github.com/Balakarthi16/analog-', stars: 0, forks: 0 },
+  { name: 'bala_29', language: 'HTML', cat: 'web', tag: 'Web Starter', desc: 'Foundational semantic HTML & DOM event starter project published during early web development practice.', url: 'https://github.com/Balakarthi16/bala_29', stars: 0, forks: 0 }
+];
+
+let ghRepos = [...GH_FALLBACK_REPOS];
+let ghFilter = 'all';
+
+function renderGhRepos() {
+  const grid = document.getElementById('ghRepoGrid');
+  if (!grid) return;
+  const list = ghFilter === 'all' ? ghRepos : ghRepos.filter(r => r.cat === ghFilter);
+  grid.innerHTML = list.map(r => {
+    const color = GH_LANG_COLORS[r.language] || '#94a3b8';
+    const icon = r.cat === 'iot' ? 'fa-microchip' : (r.cat === 'apps' ? 'fa-layer-group' : 'fa-code');
+    return `
+      <a href="${r.url}" target="_blank" class="gh-repo-card" style="--lang-color:${color}">
+        <div>
+          <div class="gh-repo-top">
+            <div class="gh-repo-name"><i class="fas ${icon}"></i><span>${r.name}</span></div>
+            <span class="gh-cat-tag">${r.tag}</span>
+          </div>
+          <p class="gh-repo-desc">${r.desc}</p>
+        </div>
+        <div class="gh-repo-foot">
+          <span class="gh-lang"><span class="gh-lang-dot"></span>${r.language || 'Code'}</span>
+          <div class="gh-meta">
+            <span><i class="far fa-star"></i> ${r.stars}</span>
+            <span><i class="fas fa-code-branch"></i> ${r.forks}</span>
+            <span class="gh-open-arrow">Repo <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>`;
+  }).join('');
+}
+
+document.querySelectorAll('.gh-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    ghFilter = btn.dataset.filter;
+    document.querySelectorAll('.gh-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderGhRepos();
+  });
+});
+
+renderGhRepos();
+
+fetch('https://api.github.com/users/Balakarthi16/repos?per_page=100&sort=updated')
+  .then(res => (res.ok ? res.json() : null))
+  .then(live => {
+    if (!Array.isArray(live) || !live.length) return;
+    const countEl = document.getElementById('ghRepoCount');
+    if (countEl) countEl.textContent = live.length;
+    const syncEl = document.getElementById('ghSyncStatus');
+    if (syncEl) syncEl.innerHTML = '<span class="gh-live-dot"></span> Live Synced • GitHub API';
+    const liveMap = new Map(live.map(item => [item.name.toLowerCase(), item]));
+    const updated = GH_FALLBACK_REPOS.map(base => {
+      const m = liveMap.get(base.name.toLowerCase());
+      if (!m) return base;
+      return {
+        ...base,
+        language: m.language || base.language,
+        stars: m.stargazers_count || 0,
+        forks: m.forks_count || 0,
+        url: m.html_url || base.url
+      };
+    });
+    const known = new Set([...GH_FALLBACK_REPOS.map(b => b.name.toLowerCase()), 'portfolio', 'portfolio-1']);
+    live.forEach(item => {
+      if (!known.has(item.name.toLowerCase())) {
+        updated.push({
+          name: item.name,
+          language: item.language || 'Code',
+          cat: item.language === 'C++' ? 'iot' : (item.language === 'HTML' || item.language === 'CSS' ? 'web' : 'apps'),
+          tag: 'GitHub Repo',
+          desc: item.description || `Open-source ${item.language || 'software'} repository hosted on @Balakarthi16.`,
+          url: item.html_url,
+          stars: item.stargazers_count || 0,
+          forks: item.forks_count || 0
+        });
+      }
+    });
+    ghRepos = updated;
+    renderGhRepos();
+  })
+  .catch(() => {});
 
 /* ===== CV PREVIEW MODAL ===== */
 function openCvModal() {
