@@ -851,18 +851,56 @@ const GH_FALLBACK_REPOS = [
 let ghRepos = [...GH_FALLBACK_REPOS];
 let ghFilter = 'all';
 
+function renderGhDna(list) {
+  const dna = document.getElementById('ghDnaBar');
+  if (!dna || !list.length) return;
+  const counts = {};
+  list.forEach(r => {
+    const lang = r.language || 'Code';
+    counts[lang] = (counts[lang] || 0) + 1;
+  });
+  dna.innerHTML = Object.entries(counts)
+    .map(([lang, n]) => {
+      const pct = ((n / list.length) * 100).toFixed(1);
+      const color = GH_LANG_COLORS[lang] || '#94a3b8';
+      return `<span class="gh-dna-seg" style="width:${pct}%;--seg-c:${color}" title="${lang}: ${n}"></span>`;
+    })
+    .join('');
+}
+
+function bindGhCard3d() {
+  document.querySelectorAll('.gh-repo-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const rx = ((y / r.height) - 0.5) * -14;
+      const ry = ((x / r.width) - 0.5) * 14;
+      card.style.setProperty('--mx', `${x.toFixed(0)}px`);
+      card.style.setProperty('--my', `${y.toFixed(0)}px`);
+      card.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px) translateZ(12px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
 function renderGhRepos() {
   const grid = document.getElementById('ghRepoGrid');
   if (!grid) return;
   const list = ghFilter === 'all' ? ghRepos : ghRepos.filter(r => r.cat === ghFilter);
-  grid.innerHTML = list.map(r => {
+  const useWidePair = ghFilter === 'apps' || ghFilter === 'web' || ghFilter === 'iot';
+  grid.innerHTML = list.map((r, i) => {
     const color = GH_LANG_COLORS[r.language] || '#94a3b8';
     const icon = r.cat === 'iot' ? 'fa-microchip' : (r.cat === 'apps' ? 'fa-layer-group' : 'fa-code');
+    const isWide = (ghFilter === 'all' && i < 2) || useWidePair;
     return `
-      <a href="${r.url}" target="_blank" class="gh-repo-card" style="--lang-color:${color}">
+      <a href="${r.url}" target="_blank" class="gh-repo-card${isWide ? ' gh-wide' : ''}" style="--lang-color:${color};--enter-d:${(i * 0.06).toFixed(2)}s">
+        <div class="gh-repo-sheen"></div>
         <div>
           <div class="gh-repo-top">
-            <div class="gh-repo-name"><i class="fas ${icon}"></i><span>${r.name}</span></div>
+            <div class="gh-repo-name"><span class="gh-icon-3d"><i class="fas ${icon}"></i></span><span>${r.name}</span></div>
             <span class="gh-cat-tag">${r.tag}</span>
           </div>
           <p class="gh-repo-desc">${r.desc}</p>
@@ -877,6 +915,8 @@ function renderGhRepos() {
         </div>
       </a>`;
   }).join('');
+  renderGhDna(list);
+  bindGhCard3d();
 }
 
 document.querySelectorAll('.gh-filter-btn').forEach(btn => {
@@ -1211,6 +1251,25 @@ try {
   const saved = localStorage.getItem('bk_theme');
   if (saved && THEMES[saved]) applyTheme(saved);
 } catch (_) {}
+
+/* ===== HERO 3D RUNNING TEXT WAVE ===== */
+(function initHeroRunning3d() {
+  const apply = () => {
+    const nameEl = document.getElementById('heroName');
+    if (!nameEl) return false;
+    const chars = nameEl.querySelectorAll('.char');
+    if (!chars.length) return false;
+    chars.forEach((ch, idx) => {
+      ch.style.setProperty('--char-d', `${(idx * 0.09).toFixed(2)}s`);
+    });
+    nameEl.classList.add('running');
+    return true;
+  };
+  let tries = 0;
+  const timer = setInterval(() => {
+    if (apply() || ++tries > 30) clearInterval(timer);
+  }, 250);
+})();
 
 /* ===== CONSOLE ===== */
 console.clear();
