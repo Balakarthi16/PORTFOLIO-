@@ -838,7 +838,7 @@ const GH_LANG_COLORS = {
 };
 
 const GH_FALLBACK_REPOS = [
-  { name: 'Smartwallet', language: 'Dart', cat: 'apps', tag: 'Mobile App', desc: 'Flutter personal finance app with AES-256-GCM vault, expense analytics & PR Smith SOSTAC® digital marketing suite.', url: 'https://github.com/Balakarthi16/Smartwallet', stars: 0, forks: 0 },
+  { name: 'Smartwallet', language: 'Dart', cat: 'apps', tag: 'Mobile App', desc: 'Production Flutter personal finance app with Firebase real-time sync, FastAPI + MySQL backend, AI Finance Assistant, Razorpay Sandbox & AES-256-GCM vault.', url: 'https://github.com/Balakarthi16/Smartwallet', stars: 0, forks: 0 },
   { name: 'SmartParkingSystem', language: 'Java', cat: 'apps', tag: 'Full Stack IoT', desc: 'Enterprise smart parking reservation web platform (JSP, Servlet, JDBC, MySQL) with live bay telemetry & admin console.', url: 'https://github.com/Balakarthi16/SmartParkingSystem', stars: 0, forks: 0 },
   { name: 'Blink', language: 'C++', cat: 'iot', tag: 'IoT Hardware', desc: 'Arduino & ESP32 firmware suite covering debounced GPIO button control, 10-bit ADC analog sensing & PWM LED dimming.', url: 'https://github.com/Balakarthi16/Blink', stars: 0, forks: 0 },
   { name: 'PORTFOLIO-', language: 'CSS', cat: 'web', tag: '3D Web UI', desc: 'Personal developer portfolio featuring 3D interactive project showcases, certificate reel, live theme switcher & GitHub sync.', url: 'https://github.com/Balakarthi16/PORTFOLIO-', stars: 0, forks: 0 },
