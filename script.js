@@ -282,15 +282,16 @@ function type() {
 /* ===== HERO COUNTER ===== */
 function startHeroCounters() {
   document.querySelectorAll('.h-num').forEach(el => {
-    const target = parseFloat(el.dataset.count);
-    const isFloat = target % 1 !== 0;
+    const raw = el.dataset.count;
+    const target = parseFloat(raw);
+    const decimals = (raw.split('.')[1] || '').length;
     let start = null;
     const dur = 1800;
     function step(ts) {
       if (!start) start = ts;
       const p = Math.min((ts - start) / dur, 1);
       const eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = isFloat ? (eased * target).toFixed(1) : Math.floor(eased * target);
+      el.textContent = decimals > 0 ? (eased * target).toFixed(decimals) : Math.floor(eased * target);
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -302,14 +303,15 @@ const countObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     entry.target.querySelectorAll('.count-num').forEach(el => {
-      const target = parseFloat(el.dataset.count);
-      const isFloat = target % 1 !== 0;
+      const raw = el.dataset.count;
+      const target = parseFloat(raw);
+      const decimals = (raw.split('.')[1] || '').length;
       let start = null;
       function step(ts) {
         if (!start) start = ts;
         const p = Math.min((ts - start) / 1500, 1);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = isFloat ? (eased * target).toFixed(1) : Math.floor(eased * target);
+        el.textContent = decimals > 0 ? (eased * target).toFixed(decimals) : Math.floor(eased * target);
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
