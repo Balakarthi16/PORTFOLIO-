@@ -432,15 +432,20 @@
           <!-- 3D INTERACTIVE MOBILE APP SHOWCASE STAGE -->
           <div class="sw-stage" id="swStage">
             <div class="sw-device-3d" id="swDevice3d">
+              <!-- Layered 3D Depth Back Card -->
+              <div class="sw-depth-card">
+                <img src="projects/smartwallet/14-security-lab.jpg" alt="" aria-hidden="true" />
+              </div>
+
               <!-- Floating 3D Feature Badges -->
               <div class="sw-float-chip chip-1"><i class="fas fa-shield-alt"></i> AES-256-GCM</div>
-              <div class="sw-float-chip chip-2"><i class="fas fa-rocket"></i> SOSTAC® Suite</div>
+              <div class="sw-float-chip chip-2"><i class="fas fa-sparkles"></i> AI Assistant</div>
 
               <!-- Sleek 3D Device Bezel -->
               <div class="sw-device-frame">
                 <div class="sw-device-bar">
                   <div class="sw-dots"><span></span><span></span><span></span></div>
-                  <div class="sw-screen-label" id="swScreenLabel">01/15 • Onboarding</div>
+                  <div class="sw-screen-label" id="swScreenLabel">03/15 • Dashboard</div>
                   <div class="sw-device-controls">
                     <button type="button" id="swPrevBtn" title="Previous Screen"><i class="fas fa-chevron-left"></i></button>
                     <button type="button" id="swPlayBtn" title="Pause / Play"><i class="fas fa-pause"></i></button>
@@ -448,31 +453,50 @@
                   </div>
                 </div>
                 <div class="sw-screen-viewport" id="swViewport" onclick="openSwCurrent()">
-                  <img id="swMainImg" src="projects/smartwallet/01-onboarding.png" alt="SmartWallet App Screen" />
+                  <img id="swMainImg" src="projects/smartwallet/03-dashboard.jpg" alt="SmartWallet App Screen" />
                   <div class="sw-glass-sheen"></div>
-                  <div class="sw-expand-hint"><i class="fas fa-expand-alt"></i> Click to Inspect</div>
+                  <div class="sw-expand-hint"><i class="fas fa-expand-alt"></i> Click to Inspect Full Screen</div>
+                  <div class="sw-progress-track"><div class="sw-progress-fill" id="swProgressFill"></div></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 15-SCREEN INTERACTIVE 3D THUMBNAIL DECK -->
-          <div class="sw-thumb-strip sw-15" id="swThumbStrip">
-            <button type="button" class="sw-thumb active" data-sw="0"><img src="projects/smartwallet/01-onboarding.png" alt="Onboarding"/><span>01 Onboarding</span></button>
-            <button type="button" class="sw-thumb" data-sw="1"><img src="projects/smartwallet/02-login.png" alt="Login"/><span>02 Login</span></button>
-            <button type="button" class="sw-thumb" data-sw="2"><img src="projects/smartwallet/03-dashboard.jpg" alt="Dashboard"/><span>03 Dashboard</span></button>
-            <button type="button" class="sw-thumb" data-sw="3"><img src="projects/smartwallet/04-transactions.png" alt="Transactions"/><span>04 History</span></button>
-            <button type="button" class="sw-thumb" data-sw="4"><img src="projects/smartwallet/05-budget.jpg" alt="Budget"/><span>05 Budgets</span></button>
-            <button type="button" class="sw-thumb" data-sw="5"><img src="projects/smartwallet/06-analytics.png" alt="Analytics"/><span>06 Analytics</span></button>
-            <button type="button" class="sw-thumb" data-sw="6"><img src="projects/smartwallet/07-marketing-admin.jpg" alt="Marketing"/><span>07 Marketing</span></button>
-            <button type="button" class="sw-thumb" data-sw="7"><img src="projects/smartwallet/08-recent-activity.png" alt="Activity"/><span>08 Activity</span></button>
-            <button type="button" class="sw-thumb" data-sw="8"><img src="projects/smartwallet/09-campaigns.jpg" alt="Campaigns"/><span>09 Campaigns</span></button>
-            <button type="button" class="sw-thumb" data-sw="9"><img src="projects/smartwallet/10-user-analytics.png" alt="User Analytics"/><span>10 Growth</span></button>
-            <button type="button" class="sw-thumb" data-sw="10"><img src="projects/smartwallet/11-geo-engagement.jpg" alt="Engagement"/><span>11 Regions</span></button>
-            <button type="button" class="sw-thumb" data-sw="11"><img src="projects/smartwallet/12-sostac.jpg" alt="SOSTAC"/><span>12 SOSTAC®</span></button>
-            <button type="button" class="sw-thumb" data-sw="12"><img src="projects/smartwallet/13-landing.jpg" alt="Landing"/><span>13 Landing</span></button>
-            <button type="button" class="sw-thumb" data-sw="13"><img src="projects/smartwallet/14-security-lab.jpg" alt="Security"/><span>14 Security</span></button>
-            <button type="button" class="sw-thumb" data-sw="14"><img src="projects/smartwallet/15-project-spec.png" alt="Spec"/><span>15 Spec</span></button>
+          <!-- SLEEK FILTERABLE 3D SCREEN FILMSTRIP -->
+          <div class="sw-deck-wrap">
+            <div class="sw-deck-header">
+              <div class="sw-caption-box">
+                <span class="sw-caption-dot"></span>
+                <div>
+                  <strong id="swCaptionTitle">SmartWallet — Dark Mode Financial Hub</strong>
+                  <small id="swCaptionDesc">Balance (₹36,780), AI Assistant, Savings Goals, Payments &amp; AES-256 Encryption</small>
+                </div>
+              </div>
+              <div class="sw-filter-pills" id="swFilterPills">
+                <button type="button" class="sw-fpill active" data-swcat="all">All 15</button>
+                <button type="button" class="sw-fpill" data-swcat="core">Core App</button>
+                <button type="button" class="sw-fpill" data-swcat="mkt">Marketing</button>
+                <button type="button" class="sw-fpill" data-swcat="sec">Security &amp; Spec</button>
+              </div>
+            </div>
+
+            <div class="sw-thumb-strip sw-filmstrip" id="swThumbStrip">
+              <button type="button" class="sw-thumb" data-sw="0" data-swcat="core"><span class="sw-idx">01</span><img src="projects/smartwallet/01-onboarding.png" alt="Onboarding"/><span>Onboarding</span></button>
+              <button type="button" class="sw-thumb" data-sw="1" data-swcat="core"><span class="sw-idx">02</span><img src="projects/smartwallet/02-login.png" alt="Login"/><span>Login</span></button>
+              <button type="button" class="sw-thumb active" data-sw="2" data-swcat="core"><span class="sw-idx">03</span><img src="projects/smartwallet/03-dashboard.jpg" alt="Dashboard"/><span>Dashboard</span></button>
+              <button type="button" class="sw-thumb" data-sw="3" data-swcat="core"><span class="sw-idx">04</span><img src="projects/smartwallet/04-transactions.png" alt="Transactions"/><span>History</span></button>
+              <button type="button" class="sw-thumb" data-sw="4" data-swcat="core"><span class="sw-idx">05</span><img src="projects/smartwallet/05-budget.jpg" alt="Budget"/><span>Budgets</span></button>
+              <button type="button" class="sw-thumb" data-sw="5" data-swcat="core"><span class="sw-idx">06</span><img src="projects/smartwallet/06-analytics.png" alt="Analytics"/><span>Analytics</span></button>
+              <button type="button" class="sw-thumb" data-sw="6" data-swcat="mkt"><span class="sw-idx">07</span><img src="projects/smartwallet/07-marketing-admin.jpg" alt="Marketing"/><span>Marketing</span></button>
+              <button type="button" class="sw-thumb" data-sw="7" data-swcat="mkt"><span class="sw-idx">08</span><img src="projects/smartwallet/08-recent-activity.png" alt="Activity"/><span>Activity</span></button>
+              <button type="button" class="sw-thumb" data-sw="8" data-swcat="mkt"><span class="sw-idx">09</span><img src="projects/smartwallet/09-campaigns.jpg" alt="Campaigns"/><span>Campaigns</span></button>
+              <button type="button" class="sw-thumb" data-sw="9" data-swcat="mkt"><span class="sw-idx">10</span><img src="projects/smartwallet/10-user-analytics.jpg" alt="User Analytics"/><span>Growth</span></button>
+              <button type="button" class="sw-thumb" data-sw="10" data-swcat="mkt"><span class="sw-idx">11</span><img src="projects/smartwallet/11-geo-engagement.png" alt="Regions"/><span>Regions</span></button>
+              <button type="button" class="sw-thumb" data-sw="11" data-swcat="mkt"><span class="sw-idx">12</span><img src="projects/smartwallet/12-sostac.jpg" alt="SOSTAC"/><span>SOSTAC®</span></button>
+              <button type="button" class="sw-thumb" data-sw="12" data-swcat="sec"><span class="sw-idx">13</span><img src="projects/smartwallet/13-landing.jpg" alt="Landing"/><span>Landing</span></button>
+              <button type="button" class="sw-thumb" data-sw="13" data-swcat="sec"><span class="sw-idx">14</span><img src="projects/smartwallet/14-security-lab.jpg" alt="Security"/><span>Security</span></button>
+              <button type="button" class="sw-thumb" data-sw="14" data-swcat="sec"><span class="sw-idx">15</span><img src="projects/smartwallet/15-project-spec.png" alt="Spec"/><span>Spec</span></button>
+            </div>
           </div>
         </div>
 

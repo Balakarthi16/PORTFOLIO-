@@ -508,22 +508,22 @@ const SW_SCREENS = [
   { src: 'projects/smartwallet/01-onboarding.png', label: '01/15 • Onboarding', title: 'SmartWallet (AppMark) — Onboarding', desc: 'Your World, In Your Pocket • Mobile Launch Welcome Screen' },
   { src: 'projects/smartwallet/02-login.png', label: '02/15 • Login', title: 'SmartWallet — Authentication', desc: 'Secure Email Login & One-Click College Demo Account' },
   { src: 'projects/smartwallet/03-dashboard.jpg', label: '03/15 • Dashboard', title: 'SmartWallet — Dark Mode Financial Hub', desc: 'Balance (₹36,780), AI Assistant, Savings Goals, Payments & AES-256 Encryption' },
-  { src: 'projects/smartwallet/04-transactions.png', label: '04/15 • Transactions', title: 'SmartWallet — Transaction History', desc: 'Searchable Ledger with Expense/Income & Category Filter Chips' },
+  { src: 'projects/smartwallet/04-transactions.png', label: '04/15 • History', title: 'SmartWallet — Transaction History', desc: 'Searchable Ledger with Expense/Income & Category Filter Chips' },
   { src: 'projects/smartwallet/05-budget.jpg', label: '05/15 • Budgets', title: 'SmartWallet — Budget Management', desc: 'Monthly Expense Thresholds (₹26,500) & 8 Category Breakdown Bars' },
   { src: 'projects/smartwallet/06-analytics.png', label: '06/15 • Analytics', title: 'SmartWallet — Financial Analytics', desc: 'Smart Insights, Daily Burn Rate (₹111/day), Category Pie & Cash Flow Charts' },
   { src: 'projects/smartwallet/07-marketing-admin.jpg', label: '07/15 • Marketing', title: 'AppMark Marketing Suite — Admin Dashboard', desc: 'Visitors (12,458), Downloads (8,732) & 68% Campaign Conversion' },
   { src: 'projects/smartwallet/08-recent-activity.png', label: '08/15 • Activity', title: 'AppMark — Recent Activity & Quick Actions', desc: 'Real-Time Registrations, Downloads & Campaign Launch Shortcuts' },
   { src: 'projects/smartwallet/09-campaigns.jpg', label: '09/15 • Campaigns', title: 'AppMark — Campaign Manager', desc: 'Instagram Reels, Google Ads, Email Drip, SEO & ASO Tracking' },
-  { src: 'projects/smartwallet/10-user-analytics.png', label: '10/15 • Growth', title: 'AppMark — User Analytics', desc: '12,458 Total Users, 72% Retention Rate & 4m 32s Avg Session' },
-  { src: 'projects/smartwallet/11-geo-engagement.jpg', label: '11/15 • Regions', title: 'AppMark — Top Countries & Engagement', desc: 'Global Reach (India 66%, USA 10%, UK 7%, Canada 5%) & DAU Chart' },
+  { src: 'projects/smartwallet/10-user-analytics.jpg', label: '10/15 • Growth', title: 'AppMark — User Analytics', desc: '12,458 Total Users, 72% Retention Rate & 4m 32s Avg Session' },
+  { src: 'projects/smartwallet/11-geo-engagement.png', label: '11/15 • Regions', title: 'AppMark — Top Countries & Engagement', desc: 'Global Reach (India 66%, USA 10%, UK 7%, Canada 5%) & DAU Chart' },
   { src: 'projects/smartwallet/12-sostac.jpg', label: '12/15 • SOSTAC®', title: 'PR Smith SOSTAC® Planning Framework', desc: 'Situation, Objectives, Strategy, Tactics, Action & Control Blueprint' },
   { src: 'projects/smartwallet/13-landing.jpg', label: '13/15 • Landing', title: 'SmartWallet — Promotional Landing Page', desc: 'Mobile Showcase Highlighting Ease, AES-256-GCM Security & Offline Speed' },
-  { src: 'projects/smartwallet/14-security-lab.jpg', label: '14/15 • Security Lab', title: 'Active Security Architecture Lab', desc: 'AES-256-GCM, Salted SHA-256, 12-Byte Random Nonce & Interactive Encryption Demo' },
-  { src: 'projects/smartwallet/15-project-spec.png', label: '15/15 • Specification', title: 'SmartWallet v1.0.0 — Project Specification', desc: 'Flutter & Dart Material 3, Provider Architecture, Cryptography & Analytics Stack' }
+  { src: 'projects/smartwallet/14-security-lab.jpg', label: '14/15 • Security', title: 'Active Security Architecture Lab', desc: 'AES-256-GCM, Salted SHA-256, 12-Byte Random Nonce & Interactive Encryption Demo' },
+  { src: 'projects/smartwallet/15-project-spec.png', label: '15/15 • Spec', title: 'SmartWallet v1.0.0 — Project Specification', desc: 'Flutter & Dart Material 3, Provider Architecture, Cryptography & Analytics Stack' }
 ];
 
-let swIndex = 0;
-let swModalIdx = 0;
+let swIndex = 2;
+let swModalIdx = 2;
 let swAuto = true;
 let swHover = false;
 
@@ -532,26 +532,60 @@ const swDevice3d = document.getElementById('swDevice3d');
 const swMainImg = document.getElementById('swMainImg');
 const swViewport = document.getElementById('swViewport');
 const swScreenLabel = document.getElementById('swScreenLabel');
+const swCaptionTitle = document.getElementById('swCaptionTitle');
+const swCaptionDesc = document.getElementById('swCaptionDesc');
+const swProgressFill = document.getElementById('swProgressFill');
 const swThumbs = document.querySelectorAll('.sw-thumb');
+const swFilterPills = document.querySelectorAll('.sw-fpill');
 const swPrevBtn = document.getElementById('swPrevBtn');
 const swNextBtn = document.getElementById('swNextBtn');
 const swPlayBtn = document.getElementById('swPlayBtn');
 
-function setSwScreen(idx) {
+function restartSwProgress() {
+  if (!swProgressFill) return;
+  swProgressFill.classList.remove('running');
+  void swProgressFill.offsetWidth;
+  if (swAuto && !swHover) swProgressFill.classList.add('running');
+}
+
+function setSwScreen(idx, scrollStrip = false) {
   swIndex = (idx + SW_SCREENS.length) % SW_SCREENS.length;
   const item = SW_SCREENS[swIndex];
   if (swViewport) swViewport.classList.add('sw-animating');
   setTimeout(() => {
     if (swMainImg) swMainImg.src = item.src;
     if (swScreenLabel) swScreenLabel.textContent = item.label;
+    if (swCaptionTitle) swCaptionTitle.textContent = item.title;
+    if (swCaptionDesc) swCaptionDesc.textContent = item.desc;
     if (swViewport) swViewport.classList.remove('sw-animating');
   }, 160);
-  swThumbs.forEach(t => t.classList.toggle('active', parseInt(t.dataset.sw, 10) === swIndex));
+  swThumbs.forEach(t => {
+    const active = parseInt(t.dataset.sw, 10) === swIndex;
+    t.classList.toggle('active', active);
+    if (active && scrollStrip && t.scrollIntoView) {
+      t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+  restartSwProgress();
 }
 
 swThumbs.forEach(t => {
-  t.addEventListener('click', () => setSwScreen(parseInt(t.dataset.sw, 10)));
+  t.addEventListener('click', () => setSwScreen(parseInt(t.dataset.sw, 10), true));
 });
+swFilterPills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    const cat = pill.dataset.swcat;
+    swFilterPills.forEach(p => p.classList.toggle('active', p === pill));
+    let firstVisible = null;
+    swThumbs.forEach(t => {
+      const show = cat === 'all' || t.dataset.swcat === cat;
+      t.classList.toggle('hidden', !show);
+      if (show && firstVisible === null) firstVisible = parseInt(t.dataset.sw, 10);
+    });
+    if (firstVisible !== null && cat !== 'all') setSwScreen(firstVisible, true);
+  });
+});
+restartSwProgress();
 if (swPrevBtn) swPrevBtn.addEventListener('click', e => { e.stopPropagation(); setSwScreen(swIndex - 1); });
 if (swNextBtn) swNextBtn.addEventListener('click', e => { e.stopPropagation(); setSwScreen(swIndex + 1); });
 if (swPlayBtn) {
