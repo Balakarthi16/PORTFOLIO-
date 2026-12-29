@@ -503,17 +503,21 @@ function closeCertBtn() { document.getElementById('certModal').classList.remove(
 
 /* ===== SMARTWALLET 3D SHOWCASE ENGINE ===== */
 const SW_SCREENS = [
-  { src: 'projects/smartwallet/01-onboarding.png', label: '01/11 • Onboarding', title: 'SmartWallet (AppMark) — Onboarding', desc: 'Your World, In Your Pocket • Mobile Launch Welcome Screen' },
-  { src: 'projects/smartwallet/02-login.png', label: '02/11 • Login', title: 'SmartWallet — Authentication', desc: 'Secure Email Login & One-Click College Demo Account' },
-  { src: 'projects/smartwallet/03-dashboard.jpg', label: '03/11 • Dashboard', title: 'SmartWallet — Financial Hub Dashboard', desc: 'Real-Time Balance (₹36,780), AES-256 Encryption & Weekly Spending Trends' },
-  { src: 'projects/smartwallet/04-transactions.png', label: '04/11 • Transactions', title: 'SmartWallet — Transaction History', desc: 'Searchable & Category-Filtered Expense & Income Ledger' },
-  { src: 'projects/smartwallet/05-budget.jpg', label: '05/11 • Budgets', title: 'SmartWallet — Budget Management', desc: 'Monthly Expense Thresholds & Category Breakdown Bars' },
-  { src: 'projects/smartwallet/06-analytics.jpg', label: '06/11 • Analytics', title: 'SmartWallet — Financial Analytics', desc: 'Smart Spending Insights & Category Donut Breakdown' },
-  { src: 'projects/smartwallet/07-marketing-admin.png', label: '07/11 • Marketing Admin', title: 'AppMark Marketing Suite — Admin Dashboard', desc: 'Visitors (12,458), Downloads (8,732) & 68% Campaign Conversion' },
-  { src: 'projects/smartwallet/08-campaigns.png', label: '08/11 • Campaigns', title: 'AppMark — Campaign Manager', desc: 'Instagram Reels, Google Ads, Email Drip, SEO & ASO Tracking' },
-  { src: 'projects/smartwallet/09-sostac.png', label: '09/11 • SOSTAC®', title: 'PR Smith SOSTAC® Planning Framework', desc: 'Situation, Objectives, Strategy, Tactics, Action & Control Blueprint' },
-  { src: 'projects/smartwallet/10-landing.png', label: '10/11 • App Landing', title: 'SmartWallet — Promotional Landing Page', desc: 'Mobile Mockup Showcase & AES-256-GCM Security Highlights' },
-  { src: 'projects/smartwallet/11-security-lab.png', label: '11/11 • Security Lab', title: 'Security & Cryptography Lab', desc: 'AES-256-GCM Encryption, Salted SHA-256 & 128-bit MAC Demonstration' }
+  { src: 'projects/smartwallet/01-onboarding.png', label: '01/15 • Onboarding', title: 'SmartWallet (AppMark) — Onboarding', desc: 'Your World, In Your Pocket • Mobile Launch Welcome Screen' },
+  { src: 'projects/smartwallet/02-login.png', label: '02/15 • Login', title: 'SmartWallet — Authentication', desc: 'Secure Email Login & One-Click College Demo Account' },
+  { src: 'projects/smartwallet/03-dashboard.jpg', label: '03/15 • Dashboard', title: 'SmartWallet — Dark Mode Financial Hub', desc: 'Balance (₹36,780), AI Assistant, Savings Goals, Payments & AES-256 Encryption' },
+  { src: 'projects/smartwallet/04-transactions.png', label: '04/15 • Transactions', title: 'SmartWallet — Transaction History', desc: 'Searchable Ledger with Expense/Income & Category Filter Chips' },
+  { src: 'projects/smartwallet/05-budget.jpg', label: '05/15 • Budgets', title: 'SmartWallet — Budget Management', desc: 'Monthly Expense Thresholds (₹26,500) & 8 Category Breakdown Bars' },
+  { src: 'projects/smartwallet/06-analytics.png', label: '06/15 • Analytics', title: 'SmartWallet — Financial Analytics', desc: 'Smart Insights, Daily Burn Rate (₹111/day), Category Pie & Cash Flow Charts' },
+  { src: 'projects/smartwallet/07-marketing-admin.jpg', label: '07/15 • Marketing', title: 'AppMark Marketing Suite — Admin Dashboard', desc: 'Visitors (12,458), Downloads (8,732) & 68% Campaign Conversion' },
+  { src: 'projects/smartwallet/08-recent-activity.png', label: '08/15 • Activity', title: 'AppMark — Recent Activity & Quick Actions', desc: 'Real-Time Registrations, Downloads & Campaign Launch Shortcuts' },
+  { src: 'projects/smartwallet/09-campaigns.jpg', label: '09/15 • Campaigns', title: 'AppMark — Campaign Manager', desc: 'Instagram Reels, Google Ads, Email Drip, SEO & ASO Tracking' },
+  { src: 'projects/smartwallet/10-user-analytics.png', label: '10/15 • Growth', title: 'AppMark — User Analytics', desc: '12,458 Total Users, 72% Retention Rate & 4m 32s Avg Session' },
+  { src: 'projects/smartwallet/11-geo-engagement.jpg', label: '11/15 • Regions', title: 'AppMark — Top Countries & Engagement', desc: 'Global Reach (India 66%, USA 10%, UK 7%, Canada 5%) & DAU Chart' },
+  { src: 'projects/smartwallet/12-sostac.jpg', label: '12/15 • SOSTAC®', title: 'PR Smith SOSTAC® Planning Framework', desc: 'Situation, Objectives, Strategy, Tactics, Action & Control Blueprint' },
+  { src: 'projects/smartwallet/13-landing.jpg', label: '13/15 • Landing', title: 'SmartWallet — Promotional Landing Page', desc: 'Mobile Showcase Highlighting Ease, AES-256-GCM Security & Offline Speed' },
+  { src: 'projects/smartwallet/14-security-lab.jpg', label: '14/15 • Security Lab', title: 'Active Security Architecture Lab', desc: 'AES-256-GCM, Salted SHA-256, 12-Byte Random Nonce & Interactive Encryption Demo' },
+  { src: 'projects/smartwallet/15-project-spec.png', label: '15/15 • Specification', title: 'SmartWallet v1.0.0 — Project Specification', desc: 'Flutter & Dart Material 3, Provider Architecture, Cryptography & Analytics Stack' }
 ];
 
 let swIndex = 0;

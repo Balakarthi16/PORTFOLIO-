@@ -1100,13 +1100,17 @@ body:has(a:hover) .cursor,.cursor.big{transform:translate(-50%,-50%) scale(0)}
 .sw-expand-hint i{color:var(--accent2)}
 .sw-screen-viewport:hover .sw-expand-hint{opacity:1}
 
-/* 11-Screen Interactive 3D Thumbnail Deck */
+/* Interactive 3D Thumbnail Deck */
 .sw-thumb-strip{
   grid-column:1 / -1;
   display:grid;
   grid-template-columns:repeat(11, minmax(72px, 1fr));
   gap:10px;
   padding-top:8px;
+}
+.sw-thumb-strip.sw-15{
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:12px;
 }
 .sw-thumb{
   position:relative;
