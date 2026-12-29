@@ -1311,6 +1311,19 @@ try {
   }, 250);
 })();
 
+/* ===== COMMUNICATION CHANNEL CARDS 3D TILT ===== */
+document.querySelectorAll('.ch-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -12;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-8px) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
 /* ===== CONSOLE ===== */
 console.clear();
 console.log('%c🔥 BALA KARTHICK B', 'color:#e63946;font-size:22px;font-weight:900;font-family:monospace');
